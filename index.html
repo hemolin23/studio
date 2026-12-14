@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101110"><meta name="description" content="石根洁 · 产品经理 × AI 导演、AIGC 创作讲师。北京交通大学 2027 届硕士。原创短片、Siltok 端侧影像测试、广告投放，以及用 Obsidian 搭建的个人产品。">
+<title>石根洁 · 产品经理 × AI 导演 · AIGC 创作讲师 | SHI GENJIE</title>
+<link rel="canonical" href="https://hemolin23.github.io/studio/">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://hemolin23.github.io/studio/">
+<meta property="og:title" content="石根洁 · 产品经理 × AI 导演 · AIGC 创作讲师">
+<meta property="og:description" content="从短剧混剪《圆》开始，回到镜头背后的剪辑、模型评测和产品设计。">
+<meta property="og:image" content="https://hemolin23.github.io/studio/media/yuan/poster.jpg">
+<meta property="og:image:alt" content="《圆》AI 短剧混剪，眼睛里映出一座环形城。">
+<link rel="icon" type="image/svg+xml" href="mark.svg"><link rel="preload" as="image" href="media/yuan/poster.jpg">
+<link rel="stylesheet" href="style.css"><script src="data.js" defer></script><script src="main.js" defer></script><link rel="stylesheet" href="edition.css"><script src="archive.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#originals">跳至原创作品</a>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M7 3v18M17 3v18" stroke-width="5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5ZM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M12 4 6 9H2v6h4l6 5ZM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+</defs></svg>
+<header id="top">
+<a class="brand" href="#showreel" aria-label="石根洁，返回片头"><img src="mark.svg" alt="" width="34" height="27">SHI GENJIE</a>
+<nav id="nav" aria-label="作品集导航"><a href="#originals">原创短片</a><a href="#cinema">Siltok 放映室</a><a href="#projects">项目档案</a><a href="#product">产品设计</a><a href="#teaching">创作课</a><a href="#ads">广告投放</a><a href="#lab">Vibe Coding</a><a href="#about" class="mob">关于我</a></nav>
+<a href="#about" class="aboutLink">关于我 <svg><use href="#arrow"/></svg></a>
+<button id="menu" aria-label="展开导航" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+</header>
+<main>
+<section id="showreel" aria-label="《圆》AI 短剧混剪与剪辑手记">
+<div class="stage">
+<div class="still"></div>
+<video id="reel" playsinline preload="none" src="media/yuan/yuan.mp4" aria-label="《圆》AI 短剧混剪，62 秒，中文原声与中文字幕"></video>
+<div class="vignette"></div><div class="mobileReel"><strong id="mobileName"></strong><p id="mobileStory"></p></div><button class="leaveReel" id="backReel" aria-label="返回封面">×　返回封面</button>
+<div class="heroCopy">
+<div class="mono kicker"><span></span>SELECTED WORKS　/　2026</div>
+<h1>石根洁</h1>
+<p>产品经理 <i>×</i> AI 导演<a class="heroTeacher" href="#teaching">AIGC 创作讲师 <svg><use href="#arrow"/></svg></a></p>
+<div class="educationLine">北京交通大学　/　新闻与传播硕士在读　·　2027 届</div>
+<button class="mainPlay"><svg><use href="#play"/></svg>播放《圆》<span>AI 短剧混剪</span><small>01:02</small></button>
+</div>
+<div class="stamp"><span class="mono" id="counter">01 / 05</span><button id="nowWork">瞳中城 <svg><use href="#arrow"/></svg></button><span id="credit">新生 · 巴别梦域</span></div>
+<button id="screenPlay" aria-label="播放或暂停《圆》" tabindex="-1"></button>
+</div>
+<div id="editor">
+<div class="toolbar">
+<button id="transport" aria-label="播放《圆》"><svg><use href="#play"/></svg></button>
+<time id="clock">00:00</time><span class="end">/　01:02</span>
+<div id="cue">她睁开眼，为什么下一镜是一座城？</div>
+<span class="instruction">拖动画面定位　·　点下轨看剪辑手记</span><button id="sound" aria-label="静音"><svg><use href="#audio"/></svg></button>
+<button id="full" aria-label="全屏观看"><svg><use href="#expand"/></svg></button>
+</div>
+<div class="timeline">
+<div class="trackLabels"><small>TC</small><span><b>V1</b> 画面</span><span><b>V2</b> 剪辑</span></div>
+<div class="tracks">
+<div class="ruler" aria-hidden="true"></div>
+<div class="frames" id="frames"></div>
+<div class="notes" id="notes"></div>
+<div class="head"></div>
+<input type="range" min="0" max="62" step="0.05" value="0" id="scrub" aria-label="拖动《圆》播放头" aria-valuetext="0 秒">
+</div>
+</div></div>
+</section>
+<section class="chapter dark" id="originals">
+<div class="cap"><span>01　/　ORIGINAL FILMS</span><span>导演 · 分镜 · 审片</span></div>
+<div class="lead"><h2>原创短片</h2><p>两部片里，我都想让观众从人物的动作里看出变化。</p></div>
+<article class="feature" id="oracle">
+<button class="keyArt" data-movie="oracle" data-title="卜不自占 · 07:54–08:24 混音版选段"><img loading="lazy" src="media/cover.jpg" alt="《卜不自占》晚霞下的女人和孩子"><span class="watch"><svg><use href="#play"/></svg>播放中段　00:30</span></button>
+<div class="copy">
+<div class="mono serial">ORIGINAL　01　 /　AI 剧情片</div><h3>卜不自占</h3>
+<p class="fact">18′42″　·　补配音混音版　/　导演脚本、分镜与选片</p>
+<p>小时候，有人握着她的手，在泥地上教她写字。长大后，她摊开手，接住一片雪。我想让观众认出这双手，哪怕故事已经换了时空。</p>
+<div class="miniatures"><button data-img="oracle" data-title="08:08 · 手把手写字"><img src="media/oracle.jpg" alt="手把手写字" loading="lazy"><small>08:08</small></button><button data-img="snow" data-title="18:11 · 雪落掌心"><img src="media/snow.jpg" alt="雪落掌心" loading="lazy"><small>18:11</small></button></div>
+<div class="actionrow"><button data-movie="oracle-opening" data-title="卜不自占 · 水墨序章">水墨序章 01:33 ↗</button><button data-movie="oracle-snow" data-title="卜不自占 · 18:02–18:21 落雪">落雪 00:19 ↗</button><button data-img="buzizhan-contact" data-title="卜不自占 · 样片关键帧">样片镜表 ↗</button></div>
+<small class="fine">画面与声音由 AI 协作生成。网页节选自长版。</small>
+</div></article>
+<article class="feature reverse" id="card">
+<div>
+<button class="keyArt" id="cardMain" data-movie="card" data-title="卡 · Siltok 本地版" data-start="0"><img loading="lazy" src="media/proposal.jpg" alt="《卡》实习生在新团队的工作台前"><span class="watch"><svg><use href="#play"/></svg>播放全片　03:40</span></button>
+
+</div>
+<div class="copy">
+<div class="mono serial">ORIGINAL　02　 /　职业交汇</div><h3>卡</h3>
+<p class="fact">03′40″　·　Siltok 本地版　/　命题、审片与选版</p>
+<p>“她中间的学习过程呢？”初剪里，实习生交出一个好镜头就得到了认可。我想让观众看见，她是怎么向五个老行当里的人学本事的。</p>
+<div class="tabs" id="cardTabs" aria-label="切换审片笔记"></div>
+<div id="cardText" class="changing" aria-live="polite"></div>
+<div class="actionrow"><button data-movie="compare" data-title="卡 · 左为云端 MAGI-2，右为 Siltok 本地版">云端与本地对照 00:20 ↗</button><button id="lesson">讲师手记 ↗</button><a href="#teaching">进入创作课 ↗</a></div>
+<small class="fine">Claude 等工具参与剧本、生成与剪辑。修订笔记覆盖多个版本，播放器提供本地版。</small>
+</div></article>
+</section>
+<section class="chapter theatre" id="cinema">
+<div class="cap"><span>02　/　SILTOK SCREENING ROOM</span><span>10 组案例　/　12 段视频</span></div>
+<div class="lead"><h2>端侧放映室</h2><p>把一段创意换到本机生成，看景别、动作和节奏留下了多少。以下为复测与展示案例，原片归各自创作者。</p></div>
+<div class="filmWall">
+<div class="screenCol">
+<div class="monitor"><video id="screen" controls playsinline preload="none" poster="media/qyx.jpg" aria-label="Siltok 复测样片"></video></div>
+<div class="screenHead"><h3 id="movieName">青衣行</h3><div id="parts" class="tabs"></div></div>
+<div id="movieSpec" class="mono"></div><p id="movieRead"></p><div id="compareTools" class="actionrow"></div>
+</div>
+<div class="library"><div class="filter" id="filters"></div><div id="movies"></div></div>
+</div>
+<div class="footline"><span>仅用于观察镜头表现，模型与配置并不完全相同。</span><a href="https://hemolin23.github.io/siltok-cocreate/#storyboard" target="_blank" rel="noopener">共创站故事板 ↗</a></div>
+</section>
+<section id="projects" class="chapter collection">
+<div class="cap"><span>03　/　PROJECT ARCHIVE</span><span>短片改编 · 商业项目 · 交互原型</span></div>
+<div class="portfolioHeading"><h2>项目档案</h2><i>Portfolio</i><div class="folioControls"><button id="prevSheet" aria-label="上一个项目">←</button><span id="sheetCount" class="mono">01 / 07</span><button id="nextSheet" aria-label="下一个项目">→</button></div></div>
+<div class="folio"><div class="folioVisual"><button id="coverCase" aria-label="打开当前项目"></button><div class="captionCase"><span id="introCase"></span><div class="caseActions"><a id="caseGame" target="_blank" rel="noopener" href="https://the-fifth-voice.qingyu-lu-ai.chatgpt.site/">在线试玩 ↗</a><button id="readCase">进入项目 ↗</button></div></div></div><div id="archiveList"></div></div>
+</section>
+<section class="chapter paper" id="product">
+<div class="cap"><span>04　/　PRODUCT DESIGN</span><span>SILTOK　·　产品经理 × AI 导演</span></div>
+<div class="lead"><h2>镜头生成之前</h2><p>在硅基词元，我一边用 AI 做短片，一边设计创作工具。审片时，我得先看一眼表演对不对。设计产品时，我要让创作者在点下生成前就能判断，这一眼值得等多久。</p></div>
+<div class="switcher" id="productTabs"></div>
+<div id="prototype">
+<div class="studioSplit">
+<figure><button id="enlargeStudio" data-img="creator/studio" data-title="Siltok 创作端交互原型　·　示例画面取自《卡》" aria-label="放大创作端原型"><img loading="lazy" src="media/creator/studio.jpg" width="1376" height="858" alt="Siltok 图生视频原型，左侧是《卡》的提案镜头，右侧是素材和输出规格"><span><svg><use href="#expand"/></svg></span></button><figcaption class="fine">创作端交互原型　/　预览画面以《卡》为例</figcaption></figure>
+<div class="etaDemo">
+<div class="etaTop"><h3>这一镜，要等多久？</h3><button type="button" id="studioReset">重置 ↺</button></div>
+<p class="etaHint">试试改动参数。看动作时可以先出短片段，定下表演再做精细版。</p>
+<div class="specDemo" id="genInput" role="group" aria-label="生成方式"></div>
+<div class="specDemo" id="genSize" role="group" aria-label="画面清晰度"></div>
+<div class="specDemo" id="genMode" role="group" aria-label="生成模式"></div>
+<div class="specDemo" id="genLength" role="group" aria-label="视频时长"></div>
+<div class="estimate" aria-live="polite" aria-atomic="true"><div><span>预计首条完成</span><strong id="etaMinutes"></strong></div><p id="etaAction"></p></div>
+</div>
+</div>
+<details><summary>为什么把时长和参考素材放在一起考虑？</summary><div class="readout"><p><b>把限制放在提交前。</b>原型中，文生视频最长 15 秒，使用图片参考时最长 10 秒。从文字切到图片，界面同步调整可选时长。这样用户不用提交失败后才知道该改哪里。</p><p><b>先看一条要等多久。</b>原型按历史样本的第 50 和第 90 百分位估算，用半分钟为单位取整。这里展示标准服务、单条任务的三个时长档位，调参不发起真实生成。不同设备和队列下的等待会变化。</p></div></details>
+</div>
+
+<div id="testing" class="plate testPlate">
+<div class="plateTitle"><h3>排队也算时间。</h3><div class="tabs" id="speedTabs"></div></div>
+<div class="smallmeta">H3 模式测试　/　2026.09.28　/　同一提示词 · 16:9 · 480P · 目标 3 秒 · 各模式推荐步数</div>
+<div class="key"><span class="sq ash">排队</span><span class="sq red">生成</span><span>秒</span></div>
+<div id="bench" aria-live="polite"></div>
+<div class="testCopy"><strong id="benchTitle"></strong><p id="benchNote"></p></div>
+<details><summary>异常样本　/　如何把“任务消失了”交给研发？</summary><div class="readout"><p><b>复现</b>完整 INT8 模式，提交后等待超过 1,000 秒。任务从队列消失，画廊中没有成片，界面也没有错误提示。</p><p><b>验收建议</b>为每个任务保留编号。刷新后能找回状态，失败时显示原因和重试入口。没有输出的样本单列，不填 0 秒。</p></div></details>
+<small class="fine">历史单次样本。排队随负载变化，不能用这组结果给模型性能排名。</small>
+</div>
+<div class="duo beta" id="beta">
+<div><span class="mono serial">USER BETA　 /　2026.09.23</span><h3>加了微信，然后呢？</h3><p>我把“愿意加好友”和“愿意拿项目来试”分开记录。第一轮先邀创作者带一个手头的镜头来，目标是 15–30 分钟内看到自己的素材动起来。</p><p class="fine">线索池至少有 693 条公开联系方式。四个渠道记录了 238 人次建联，未跨渠道去重，两者不计算转化率。</p></div>
+<div class="peopleChart"><div class="total"><strong>18</strong> 位愿意测试 <span>外部签约率　<b>78.6%</b></span></div><div class="people" id="people" aria-label="11 位外部签约，3 位待签，4 位内部免签"></div><div class="key"><span class="sq red">11 外部已签</span><span class="sq line">3 待签</span><span class="sq ash">4 内部免签</span></div><p class="fine">签约率仅以 14 位外部测试者为分母。签约后另跟踪测试和复测。</p></div>
+</div>
+<div class="handoff" id="handoff"><div class="plateTitle"><h3>把反馈送回产品。</h3><span class="mono">ONBOARDING　→　FEEDBACK</span></div>
+<div class="touchpoints">
+<div><i>01</i><h4>招募创作者</h4><p>先给对方看同题对照，说明要花多少时间、能带走什么。</p><a href="https://hemolin23.github.io/siltok-cocreate/" target="_blank" rel="noopener">共创招募站 ↗</a>　<button id="posts">图文物料 ↗</button></div>
+<div><i>02</i><h4>跑通第一个镜头</h4><p>把硬件能力换成创作者熟悉的任务。让他用自己的素材判断效果。</p><a href="https://hemolin23.github.io/siltok-quickstart-guide/" target="_blank" rel="noopener">上手指南 ↗</a>　<a href="https://hemolin23.github.io/siltok-ai-station/" target="_blank" rel="noopener">产品站 ↗</a></div>
+<div><i>03</i><h4>复现一次失败</h4><p>把项目、工作流、异常证据和复测状态放到同一个问题单。</p><button id="labDemo">Siltok Lab 原型拆解 ↗</button></div>
+</div></div>
+</section>
+<section class="chapter" id="teaching" aria-labelledby="courseTitle">
+<div class="cap"><span>05　/　WORKSHOP</span><span>大赛 AIGC 创作培训　·　2026.12.14</span></div>
+<div class="lead"><h2 id="courseTitle">从灵感到成片</h2><p>我用自己的短片《卡》讲了两小时。课上先放成片，再回到分镜稿和试镜样片，让大家看看，一个镜头要做多少次选择。</p></div>
+<div class="classHeader"><span>主讲　<b>石根洁</b>　/　AIGC 创作讲师</span><span>生成式 AI 短片创作实践　 ·　 28 页课件</span></div>
+<div class="classGrid">
+<div class="classView"><button id="classPicture" aria-label="放大课件画面"><img loading="lazy" alt="《卡》分镜与技能卡" src="media/teaching/learn.jpg"><span>放大画面 <svg><use href="#expand"/></svg></span></button>
+<div class="classCaption"><span class="mono" id="coursePage"></span><span id="coursePicNote"></span></div></div>
+<div class="classText"><div id="classTabs" role="group" aria-label="课程选段"></div>
+<div aria-live="polite" id="lessonNotes"></div></div>
+</div>
+</section>
+<section class="chapter dark" id="ads">
+<div class="cap"><span>06　/　PAID GROWTH</span><span>小游戏投放　·　视频号投放复盘</span></div>
+<div class="lead"><h2>投放与素材策略</h2><p>小游戏投放里，我负责账户、预算、出价和投放优化，也参与素材筛选、文案和上传。朋友圈里能让人停下来的第一句话，放到激励视频里未必合适。</p></div>
+<div class="switcher" id="adTabs"></div><div id="creative"><div class="adTotal"><b>964</b><span>条去重素材<br><small>9.9–10.10 交接库</small></span><div id="adStrip" aria-label="890 张图文，42 条激励视频，32 条视频号素材"></div></div>
+<div class="adSpread">
+<div><div id="placements" aria-label="选择广告版位"></div><small class="fine">核查表为每条素材配置短、中、长三版候选文案。交接库记录均为待核查素材，未统计实际投放量。示例文案经匿名改写。</small></div>
+<div class="adPreview"><div class="plateTitle"><span id="placementName"></span><div class="tabs" id="lengths"></div></div><blockquote id="adCopy" aria-live="polite"></blockquote><div id="adReason"></div></div>
+</div>
+</div><div class="adMethod" id="optimization"><h3>我怎么调一组广告？</h3><div id="adSteps"></div></div>
+</section>
+<section class="chapter lab" id="lab">
+<div class="cap"><span>07　/　VIBE CODING</span><span>PERSONAL LAB　/　工具与交互</span></div>
+<div class="lead"><h2>个人实验室</h2><p>从创作者跟进到自己的选题，我用 Codex 和 Claude Code 把日常判断做成工具。换一次回复、调一个筛选条件，就能看见下一步会有什么不同。</p></div>
+<div class="switcher" id="labTabs"></div><article id="vibe" class="vibeLayout">
+<div class="vibeIntro">
+<small>CODEX　/　CLAUDE CODE　/　PYTHON</small>
+<h3>谁愿意带着镜头来试？</h3>
+<p>我用代码做了一个创作者工作台 Siltok Signal。同一位创作者在多个平台出现，只留一份记录。回复之后，我还需要知道他在做什么、卡在哪里，才能选出适合他的体验任务。</p>
+<p>短剧导演关心对手戏的视线，电商创作者在意标签是否变形。我把这些区别写进体验任务，再把复测结果带回产品团队。</p>
+<div class="vibeLinks"><button id="vibeLab">反馈工具 Siltok Lab ↗</button><button id="vibeGame">互动游戏《新生·第五声》↗</button><button id="vibeFlow">网页动效示例 ↗</button></div>
+</div>
+<div class="signal" aria-label="Siltok Signal 跟进逻辑演示">
+<div class="signalHead"><strong>Siltok Signal</strong><small>模拟数据　/　仅演示</small></div>
+<div class="sigLine"><label>创作方向</label><div role="group" aria-label="创作方向" id="sigWho"></div></div>
+<div class="sigLine"><label>对方回复</label><div role="group" aria-label="对方回复" id="sigReply"></div></div>
+<div class="signalCard" aria-live="polite">
+<blockquote id="sigQuote"></blockquote>
+<div class="sigNodes" id="sigNodes" aria-label="跟进状态"></div>
+<div class="sigResult"><b id="sigState"></b><p id="sigNext"></p></div>
+</div>
+</div></article>
+<article class="mind" id="mind">
+<div class="netPanel"><div class="netCaption"><span class="mono">02　/　OBSIDIAN</span><span>点击节点查看依据</span></div><div id="network" aria-label="自我模型七层结构"></div><div class="netCaption"><span>33 份月度观察</span><span>4 份年度观察</span></div></div>
+<div class="mindStory"><h3>能被修正的画像</h3><p>我把观察和推断分开。一次选择可以成为证据，但一次选择还不足以定义我。</p>
+<div id="nodeText" aria-live="polite"></div><div class="tabs" id="revisions"></div><div id="revisionText" class="fine"></div><button id="mirror">从自我模型到 MirrorPath 交互原型 ↗</button></div>
+</article>
+<article class="radar" id="radar">
+<span class="mono serial">03　/　CREATOR RADAR</span>
+<div class="plateTitle"><h3>小账号的好内容，怎么找？</h3><span class="smallmeta">2026.11.17 — 12.14　/　28 份日报</span></div>
+<p>我选定 100 个账号。每条新作先和这个博主平时的表现比，让小账号也有机会进入我的阅读清单。</p>
+<div class="recipe"><span>选择观察对象<em>抖音 + B 站</em></span><i>→</i><span>建立个人基线<em>长视频收藏中位数</em></span><i>→</i><span>计算相对热度<em>本条收藏 ÷ 基线</em></span><i>→</i><span>人工选题<em>判断研究价值</em></span></div>
+<div class="dotsPanel"><div class="plateTitle"><h4>如果调高入选门槛呢？</h4><button id="resetGate">还原 1.5 倍 ↺</button></div>
+<div class="gate"><label for="gate">收藏倍数 <output id="gateValue">1.5×</output></label><input id="gate" type="range" min="0.5" max="4" step="0.1" value="1.5"><strong id="hitCount" aria-live="polite"></strong></div>
+<div class="dotBoard" id="dotBoard"></div><div class="key"><span class="sq red">进入精读</span><span class="sq ash">继续观察</span><span class="sq line">缺少基线</span></div>
+<p id="dotInfo" aria-live="polite"></p><small class="fine">12 月 14 日 13:30 的 7 天窗口。每个点是一条作品，按分区和收藏倍数排列。点选可查看计算。浅色空心点不参与筛选。</small></div>
+<details><summary>为什么基线不选昨天刚发的视频？</summary><div class="readout"><p>新作还在积累收藏。我先排除置顶和发布不足 7 天的样本，缺失基线时保持未判断。发布未满 24 小时的作品仍可入选，但我会稍后复查。</p><p>抖音从最近 20 条非置顶作品中筛选至少 3 分钟的长视频，B 站取最近 10 条符合条件且至少 10 分钟的投稿。每个账号单独取中位数。</p></div></details>
+<details class="dayMore"><summary>回看 28 天的监测记录</summary><p>这是每日记录，调整上方门槛只影响演示，不改动历史日报。</p>
+<div class="chartHead"><div id="dayNumbers" aria-live="polite"></div><div class="tabs" id="radarMode"></div></div>
+<div id="dailyBars"></div>
+<div class="dateLine"><span>11.17</span><span>11.24</span><span>12.01</span><span>12.08</span><span>12.14</span></div>
+<small class="fine">点选任意一天。每天取一次日报快照，7 天统计窗口彼此重叠。12 月 14 日取 13:30 的记录。</small></details>
+</article>
+<article class="topic" id="topics">
+<span class="mono serial">04　/　TOPIC LIBRARY</span><div class="plateTitle"><h3>把热度改写成问题。</h3><span class="smallmeta">个人内容引擎　/　2026.10.19 快照</span></div>
+<p>另一份选题索引里，我把 1,807 条原始记录按主题匹配、限制单一平台占比，再按链接去重。最后留下 185 条候选，分到 8 个方向。</p>
+<div class="recipe"><span>过滤无效资料<em>标题、链接、摘要</em></span><i>→</i><span>主题排序<em>互动分 + 关键词</em></span><i>→</i><span>限制来源占比<em>每主题最多 36 条</em></span><i>→</i><span>跨主题去重<em>同一链接保留高分</em></span></div>
+<div class="scoring"><div><h4>热度和相关性，谁排在前面？</h4><p>用两条示例推演真实规则。试着增加 B 的关键词命中数，看它什么时候超过热门话题 A。</p><label for="matches">B 命中关键词　<output id="matchOut"></output></label><input type="range" min="1" max="5" step="1" value="1" id="matches"><label class="pref"><input type="checkbox" id="preferred">B 已进入个人偏好清单，额外加 8 分</label></div><div id="ranking" aria-live="polite"></div></div>
+<details><summary>查看实际评分公式与去重规则</summary><div class="readout"><p>互动分 = ln（1 + 点赞 + 2 × 收藏 + 2 × 评论 + 3 × 分享）。每个命中的主题词加 5 分，偏好清单内的链接再加 8 分。对数压缩能减小大账号的数量优势。</p><p>每个主题按分数降序，同分优先新内容，单个平台最多 12 条。一个主题取至多 36 条，再跨主题按链接合并。排序只帮我选阅读顺序。</p></div></details>
+<div class="flowIntro"><h4>185 条候选，分别从哪儿来？</h4><p>选一个平台追踪它的去向，或点右边的主题查看创作切口。线条越宽，保留的资料越多。</p></div>
+<div class="duo topicgrid"><div><div class="sankey"><div id="origins"></div><svg id="flows" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"></svg><div id="topicList"></div></div><div id="flowReadout" aria-live="polite"></div></div><div class="topicDraft"><div id="topicPrompt" aria-live="polite"></div><div class="tabs" id="platforms"></div><p id="topicPitch"></p><small class="fine">这里是选题演示。成稿前，我还会找至少三个来源，补上反方观点和自己的经历。</small></div></div>
+<details><summary>看一条真正进入人工选题池的问题</summary><div class="readout"><p><b>起点</b>一条介绍虚拟人格模拟的视频。它预测的是人，还是模型对人的想象？</p><p><b>研究卡 C001</b>“AI 模拟的不是人类，而是‘可计算的人类’。”这是待论证的选题。我会先找出模型遗漏了哪些变量，再决定观点。<br><a href="https://www.douyin.com/video/7683459044492823846" target="_blank" rel="noopener">原始线索 ↗</a></p></div></details>
+</article>
+</section>
+<section class="chapter dark" id="about">
+<div class="cap"><span>08　/　PROFILE</span><span>石根洁　·　SHI GENJIE</span></div>
+<div class="lead"><h2>石根洁</h2><p>做国风文旅账号时，我看观众在哪一秒停下来。现在做 AI 视频产品，我看创作者在哪一步停下来。做 AIGC 创作讲师时，我把这些停顿带到课堂，和学员一起拆解。</p></div>
+<div class="switcher" id="aboutTabs"></div><div class="history" id="history"><div class="plateTitle"><h3>我的工作轨迹</h3><div id="sources" class="tabs"></div></div>
+<p class="fine">2026 年 5–12 月，按本机留存的指令统计主题出现的天数。点击主题可跳到作品。</p>
+<div id="heat" aria-live="polite"></div>
+<small class="fine">同一主题同一天只计一次，合并时跨工具去重。空白代表没有匹配记录。12 月截至 14 日，记录不完整，不能据此推算工时。</small></div>
+<div class="cv" id="experience">
+<div><h3>工作经历</h3><div class="school">北京交通大学<br><span>新闻与传播 · 硕士在读</span><br><span class="eduMeta">2025.09 – 2027.06（预计）</span><br><br>西安邮电大学<br><span>网络与新媒体 · 本科</span><br><span class="eduMeta">2019.09 – 2023.06<br>两次国家奖学金 · 大广赛省一等奖</span></div></div>
+<div id="jobs"></div>
+</div>
+<div class="archive"><span class="mono">SELECTED WORK　/　作品集</span><a href="media/selected-work.pdf" download="石根洁_作品集_AI产品与影像创作.pdf">下载作品集 PDF ↓</a><a href="media/yuan/yuan.mp4" download="圆_AI短剧混剪.mp4">下载《圆》混剪 ↓</a></div>
+</section>
+</main>
+<footer><span class="brand"><img src="mark.svg" alt="" width="34" height="27">SHI GENJIE</span><a href="https://github.com/hemolin23/studio" target="_blank" rel="noopener">GitHub　/　作品集源码 ↗</a><a href="#showreel">回到片头 ↑</a></footer>
+<dialog id="casebook" aria-labelledby="bookName">
+<div class="bookNav"><button id="bookClose">←　项目档案</button><span class="mono" id="bookName"></span><div><button aria-label="上一篇" id="bookPrev">←</button><button aria-label="下一篇" id="bookNext">→</button><button aria-label="关闭项目" id="bookX">×</button></div></div>
+<div id="bookBody"></div></dialog>
+<dialog id="viewer" aria-labelledby="modalName"><div class="bar"><span id="modalName"></span><button aria-label="关闭" id="closeViewer"><svg><use href="#close"/></svg></button></div><div id="viewBody"></div></dialog>
+<noscript>需要开启 JavaScript 才能使用剪辑台与数据图。<a href="media/yuan/yuan.mp4">直接播放《圆》</a></noscript>
+</body></html>
