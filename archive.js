@@ -143,7 +143,7 @@ function cover(i){
 }
 $('#archiveList').innerHTML=projects.map((p,i)=>'<button id="project-'+(i+1)+'"><small>0'+(i+1)+'</small><b>'+p[1]+'</b><span>'+p[2]+'</span>'+icon('arrow')+'</button>').join('');
 $$('#archiveList button').forEach((el,i)=>{
- el.onmouseenter=()=>{if(matchMedia('(hover:hover)').matches)cover(i)};el.onfocus=()=>cover(i);el.onclick=()=>openBook(i)
+ el.onmouseenter=()=>{if(matchMedia('(min-width:851px) and (hover:hover)').matches)cover(i)};el.onfocus=()=>{if(el.matches(':focus-visible'))cover(i)};el.onclick=()=>openBook(i)
 });
 $('#prevSheet').onclick=()=>cover(fileIndex-1);$('#nextSheet').onclick=()=>cover(fileIndex+1);
 $('#coverCase').onclick=$('#readCase').onclick=()=>openBook(fileIndex);

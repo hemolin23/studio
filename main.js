@@ -60,7 +60,7 @@ function reflect(t){
  const w=works[i];
  $('#mobileName').textContent=w.name;$('#mobileStory').textContent=w.cue;
  $('#counter').textContent='0'+(i+1)+' / 05';
- $('#nowWork').innerHTML=w.name+' '+icon('arrow');$('#credit').textContent=w.from;$('#cue').textContent=w.cue;
+ $('#nowWork').innerHTML=w.name+' '+icon('arrow');$('#credit').textContent='参与制作项目混剪';$('#cue').textContent=w.cue;
  $$('.frame').forEach((el,j)=>el.classList.toggle('on',j===i));$$('#notes button').forEach((el,j)=>el.classList.toggle('on',j===i));
 }
 function update(){if(!dragging)reflect(reel.currentTime);if(!reel.paused)raf=requestAnimationFrame(update)}
@@ -71,7 +71,7 @@ function jump(i){
  show('《圆》　/　剪辑手记　0'+(i+1)+'　·　'+w.name,
  '<article class="cutNotes"><div class="cutPair">'+frames+'</div><div class="cutText"><small>'+tc(w.t)+' — '+tc(endOf(i))+'　 /　'+w.label+'</small><h3>'+w.cue+'</h3><p>'+w.body+'</p>'+
  '<div class="cutActions"><button id="watchCut">'+icon('play')+' 从 '+clock(watchFrom)+' 看这一段</button><button id="nextCut">'+(i===4?'回到开场':'下一镜　'+works[i+1].name)+'　→</button></div>'+
- '<p class="filmSources">《圆》 · AI 短剧混剪<br>选用《新生》《巴别梦域：继承者大会》《卜不自占》《出生点：村落》《知识穿越短片》的画面与原声。各片署名见原作。</p></div></article>');
+ '<p class="filmSources">参与制作项目混剪</p></div></article>');
  $('#nextCut').onclick=()=>{jump((i+1)%works.length);$('#nextCut').focus({preventScroll:true})};
  $('#watchCut').onclick=()=>{
   dialog.close();
@@ -122,7 +122,7 @@ function show(title,html){
  stopOthers(null);$('#modalName').textContent=title;viewBody.innerHTML=html;if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
 }
 function clip(key,title,start=0){
- show(title,'<video playsinline controls controlslist="nodownload" src="media/'+key+'.mp4" aria-label="'+title+'"></video>');
+ show(title,'<video playsinline controls controlslist="nodownload" src="media/'+key+'.mp4'+(['card','oracle'].includes(key)?'?v=20261228':'')+'" aria-label="'+title+'"></video>');
  const v=viewBody.querySelector('video');if(start)v.currentTime=start;play(v);
 }
 document.addEventListener('click',e=>{
@@ -137,34 +137,24 @@ dialog.onclose=()=>{if(dialog.open)return;viewBody.querySelectorAll('video').for
 function slides(title,desc,items){
  show(title,'<div class="inset"><h3>'+title+'</h3><p>'+desc+'</p><div class="slides">'+items.map(([src,alt])=>'<figure><img alt="'+alt+'" src="media/'+src+'"><small>'+alt+'</small></figure>').join('')+'</div></div>')
 }
-$('#lesson').onclick=()=>slides('从灵感到成片 · 讲师手记','我把《卡》的制作整理成 28 页讲师课件。讲到剪片时，我会先停在下面三个画面，让大家判断哪些镜头能删。',[
+$('#lesson').onclick=()=>slides('从灵感到成片 · 讲师手记','我把《卡》的制作过程带进课堂。讲到剪片时，我会先停在下面三个画面，让大家判断哪些镜头能删。',[
  ['dinner.jpg','夜宵 · 删除后，观众还能分清五个职业的立场吗？'],['learn.jpg','分镜 · 一张技能卡能不能让“学会了”变得可见？'],['cut.jpg','剪辑 · 声音先到还是动作先到？重听转场，找出台词重叠。']]);
 $('#posts').onclick=()=>slides('Siltok · 首发图文节选','从创作中的等待和成本谈起，最后请创作者带着真实任务来聊。',[['siltok-xhs-1.jpg','封面'],['siltok-xhs-3.jpg','痛点'],['siltok-xhs-4.jpg','邀请']]);
 $('#labDemo').onclick=()=>show('Siltok Lab · 交互原型','<div class="inset"><img src="media/lab.png" alt="Siltok Lab"><p>我把“生成失败了”拆成三步，让创作者和研发看到同一条记录。以下按原型字段演示，无真实用户数据。</p><div class="tabs" id="issueTabs"></div><p id="issueText"></p></div>');
 $('#labDemo').addEventListener('click',()=>tabs('#issueTabs',['项目要求','工作流证据','问题与复测'],i=>$('#issueText').textContent=['交付要求　/　生成 3 秒横版片段。用户应当能找到任务和原始输出。','记录条件　/　模型、输入素材、配置、任务编号与录屏，先复现同一条件下的中断。','复测建议　/　刷新排队页面，核对同一编号是否仍可查。如果失败，检查原因显示与重试入口。'][i]));
-const notes=[
- ['留下夜宵',56,'dinner','片子短了，五个人的来路也不见了。留下夜宵和职业名条，观众才能理解他们为什么意见不同。'],
- ['补回学习',113,'learn','让她从每个人身上学到一件事。每学会一项，画面收进一张技能卡，最后合成 B 版。'],
- ['减少小字',84,'team','修订时把十几个转瞬即逝的屏幕镜头，压到“以为成功”和“发现意外”两次反应上。']
-];
-tabs('#cardTabs',notes.map(v=>v[0]),i=>{
- const [name,t,pic,body]=notes[i];$('#cardText').innerHTML='<p>'+body+'</p><button data-movie="card" data-title="卡 · 本地版对应段落" data-start="'+t+'">▶　'+clock(t)+'　看对应段落</button>';
- if($('#cardTabs').dataset.seen){$('#cardMain img').src='media/'+pic+'.jpg';$('#cardMain img').alt='《卡》'+name}
- $('#cardTabs').dataset.seen='1';
-});
 // 学员可以先尝试判断，再展开讲师的处理方式。
 const teaching=[
- ['改剧本','20','learn','技能卡 · 拆镜头','她学会了，观众看见了吗？','从“拍不好”直接跳到“提案通过”，中间少了什么？试着只用道具和动作，补出人物的变化。','我给每个老行当设计了一张技能卡。她一边跟着前辈改分镜，一边把卡收进手里。最后五张卡合成 B 版，观众能看出她从谁身上学到了什么。','card',113,'回看《卡》　01:53'],
- ['定人物','11','cast','角色设定 · 从不同角度认出同一个人','镜头换了，怎么认出她？','把六个人物放在同一页，遮住角色名。换了衣服和景别，主角还有哪些特征能被认出来？','我在定脸时就写下她的内双、浓眉、眉尾小痣和场记板发卡。先拿这些细节对齐近景、侧脸和全身设定，再把同一组参考图交给后续镜头。','card',0,'从片头看人物　00:00'],
+ ['改剧本','20','learn','技能卡 · 拆镜头','实习生学到了什么？','从“拍不好”直接跳到“提案通过”，中间少了什么？试着只用道具和动作，补出人物的变化。','我给每个老行当设计了一张技能卡。实习生一边跟着前辈改分镜，一边把卡收进手里。最后五张卡合成 B 版，观众能看出每一张卡是谁教的。','card',0,'播放《卡》定稿全片　03:40'],
+ ['定人物','11','cast','角色设定 · 从不同角度认出同一个人','镜头换了，怎么认出她？','把六个人物放在同一页，遮住角色名。换了衣服和景别，主角还有哪些特征能被认出来？','我在定脸时就写下她的内双、浓眉、眉尾小痣和场记板发卡。先拿这些细节对齐近景、侧脸和全身设定，再把同一组参考图交给后续镜头。','card',0,'播放《卡》定稿全片　03:40'],
  ['试模型','13','screen-test','同一首帧 · 五个模型与原始参考','摘眼镜，应该从哪一帧开始？','如果首帧里眼镜已经在手上，模型还能完整演出“摘”这个动作吗？先选动作起点，再比较五个模型的表演。','把首帧退到手抬起来之前，逐一核对眼镜离开脸的过程、表情和对白起点。需要表演的镜头先看动作是否完整，交代信息的镜头更看重构图稳定。','compare',0,'查看云端与本地对照　00:20'],
- ['审成片','19','edit','修片 · 提案板上的五条要求','剪到三分多钟，哪场戏不能删？','静帧初版长 8 分 03 秒。假如删掉夜宵，只留下五个同事在会议室给意见，观众还能分清他们各自坚持什么吗？','我把夜宵和第一次出场的职业名条留下来，压缩重复台词和来不及读的屏幕字。这样，导演、摄影、制片、剪辑和编剧的不同判断都有了来由。','card',56,'回看夜宵戏　00:56']
+ ['审成片','19','edit','修片 · 提案板上的五条要求','剪到三分多钟，哪场戏不能删？','静帧初版长 8 分 03 秒。假如删掉夜宵，只留下五个同事在会议室给意见，观众还能分清他们各自坚持什么吗？','我把夜宵和第一次出场的职业名条留下来，压缩重复台词和来不及读的屏幕字。这样，导演、摄影、制片、剪辑和编剧的不同判断都有了来由。','card',0,'播放《卡》定稿全片　03:40']
 ];
 tabs('#classTabs',teaching.map(v=>v[0]),i=>{
  const [label,page,key,caption,title,task,answer,film,tm,action]=teaching[i];
  const still=$('#classPicture'),pic=still.querySelector('img');
  pic.src='media/teaching/'+key+'.jpg';pic.alt='《卡》 · '+caption;
  still.dataset.img='teaching/'+key;still.dataset.title=pic.alt;
- $('#coursePage').textContent='P. '+page+'　/　28';$('#coursePicNote').textContent=caption;
+ $('#coursePage').innerHTML='<a style="border-bottom:1px solid currentColor;white-space:nowrap" href="index.html?slide='+Number(page)+'#teaching">P. '+page+' / 28　查看原页 ↗</a>';$('#coursePicNote').textContent=caption;
  $('#lessonNotes').innerHTML='<h3>'+title+'</h3><p>'+task+'</p><details class="classAnswer"><summary>我的处理方式</summary><p>'+answer+'</p></details><button class="lessonWatch" data-movie="'+film+'" data-start="'+tm+'" data-title="'+(film==='compare'?'《卡》 · 云端与本地对照':'《卡》 · '+label)+'">'+icon('play')+action+'</button>';
 });
 
@@ -375,7 +365,7 @@ tabs('#sources',['合并','Codex','Claude'],(i,s)=>{
  $('#heat').innerHTML='<span></span>'+Array.from({length:8},(_,k)=>'<span>'+(k+5)+'月</span>').join('')+snapshot.months[s].map((row,k)=>'<a href="'+themes[k][1]+'">'+themes[k][0]+' ↗</a>'+row.map((n,m)=>'<b title="'+themes[k][0]+' '+(m+5)+' 月 · '+n+' 天" style="background:'+(n?'rgba(246,76,45,'+(.11+n/18)+')':'var(--fog)')+'">'+(n||'')+'</b>').join('')).join('');
 });
 const jobs=[
- ['2026.09 至今','北京硅基词元科技','产品经理 × AI 导演','为端侧 AI 视频创作工具设计生成流程和交互原型，组织创作者试用，和研发复现生成问题。创作短片时负责剧本拆解、分镜和审片，再用剪辑中遇到的难题设计下一轮评测。作为 AIGC 创作讲师，主讲《从灵感到成片》。','prototype','创作端原型'],
+ ['2026.09 至今','北京硅基词元科技','用户产品运营经理','负责创作者招募、试用和反馈跟进，参与创作端交互设计，与研发复现并复测生成问题。编写上手指南和常见问题手册，主讲《从灵感到成片》。','prototype','创作端原型'],
  ['2025.06 – 2026.06','北京梧桐花开科技','内容增长与商业化运营','把机构投研观点转成达人可以自选、团队能够验收的内容任务。用 Claude Code 组织策略、文案和审核分工，人工把关最终脚本。另负责视频号投放数据核对与复盘。','project-5','财经共创'],
  ['2024.09 – 2025.06','北京世哆睿安科技','AIGC 创作者生态运营','参与北美短剧产品冷启动，累计联系 1,000 多位创作者，按作品方向与工具熟练度提供创作指导。参与角色交互评测，用分镜案例和品控清单降低投稿门槛。','project-3','北美短剧'],
  ['2023.05 – 2024.08','陕西中秦星洋文化传媒','短视频内容创作与博主运营','为国风文旅等不同赛道的博主规划人物定位与连续选题，负责脚本、拍摄执行和发布复盘。直播时根据数据和评论调整活动与内容节奏。','project-4','导演镜表'],
