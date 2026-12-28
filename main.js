@@ -154,7 +154,7 @@ tabs('#classTabs',teaching.map(v=>v[0]),i=>{
  const still=$('#classPicture'),pic=still.querySelector('img');
  pic.src='media/teaching/'+key+'.jpg';pic.alt='《卡》 · '+caption;
  still.dataset.img='teaching/'+key;still.dataset.title=pic.alt;
- $('#coursePage').innerHTML='<a style="border-bottom:1px solid currentColor;white-space:nowrap" href="index.html?slide='+Number(page)+'#teaching">P. '+page+' / 28　查看原页 ↗</a>';$('#coursePicNote').textContent=caption;
+ $('#coursePage').innerHTML='<a style="border-bottom:1px solid currentColor;white-space:nowrap" href="index.html?slide='+Number(page)+'#teaching">查看课件第 '+Number(page)+' 页 ↗</a>';$('#coursePicNote').textContent=caption;
  $('#lessonNotes').innerHTML='<h3>'+title+'</h3><p>'+task+'</p><details class="classAnswer"><summary>我的处理方式</summary><p>'+answer+'</p></details><button class="lessonWatch" data-movie="'+film+'" data-start="'+tm+'" data-title="'+(film==='compare'?'《卡》 · 云端与本地对照':'《卡》 · '+label)+'">'+icon('play')+action+'</button>';
 });
 
