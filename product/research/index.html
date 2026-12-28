@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Field Notes · 产品研究　/　石根洁 Genjie Shi</title>
+<meta name="theme-color" content="#ffffff"><meta name="description" content="石根洁 Genjie Shi，AI Video Architect。生成式 AI 产品、创作工具、个人智能体与商业工作流，含真实项目分析、可交互原型和研究手记。">
+<link rel="canonical" href="https://hemolin23.github.io/studio/product/research/">
+<meta property="og:title" content="AI Field Notes · 产品研究　/　石根洁 Genjie Shi"><meta property="og:description" content="石根洁 Genjie Shi，AI Video Architect。生成式 AI 产品、创作工具、个人智能体与商业工作流，含真实项目分析、可交互原型和研究手记。"><meta property="og:type" content="website"><meta property="og:url" content="https://hemolin23.github.io/studio/product/research/"><meta property="og:image" content="https://hemolin23.github.io/studio/media/sunrise.jpg">
+<link rel="icon" href="../sign.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../design.css?v=26d4"><script src="../app.js?v=26d4" defer></script>
+</head><body id="top" class="page-research">
+<a class="skip" href="#content">跳到正文</a>
+<header><div class="wrap mast"><a class="logo" href="../index.html" aria-label="石根洁，产品主页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 7h8L9 29H1z" fill="#123d5d"/><path d="M22 3h8l-7 22h-8z" fill="#4081a7"/></svg>石根洁<small>GENJIE SHI</small></a>
+<nav id="navigation" aria-label="网站导航"><a href="../cases/index.html">产品案例</a><a href="../lab/index.html">智能体与实验</a><a href="../research/index.html" aria-current="page">产品研究</a><a href="../index.html#about">关于我</a><a href="../index.html" class="mobile-home">产品首页</a><a href="../../index.html" class="jump-director">导演作品 ↗</a></nav>
+<a class="download" href="../portfolio.pdf" download="石根洁_AI产品经理_产品作品集.pdf" aria-label="下载产品作品集 PDF">作品集 PDF <span>↓</span></a>
+<button id="menu" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button></div></header>
+<main id="content"><div class="wrap crumbs"><a href="../index.html">产品首页</a><span>/</span><b>AI Field Notes · 产品研究</b></div><div class="article wrap">
+<div class="case-overview"><div><p class="label">AI FIELD NOTES　/　产品研究</p><h1>看完一条样片，<br>我会改哪一步？</h1><p class="lead">五篇短手记。每篇从一条记录、一个镜头或一次使用体验出发，说明我据此作出的判断和还缺的证据。</p></div>
+<aside><b>模型评测 · 产品拆解 · Agent</b><p>记录的是当时任务与项目样本。模型、负载或配置变化后，需要按同一套条件重新验证。</p></aside></div>
+<div class="quick"><a href="#waiting">排队与生成</a><a href="#editing">端云对照</a><a href="#board">产品拆解</a><a href="#cost">生产成本</a><a href="#memory">长期记忆</a><a href="#planned">研究计划</a></div>
+<section id="waiting" class="spread"><div><p class="label">01　/　模型实测　·　H3</p>
+<h2>用户等的时间，从哪一秒开始算？</h2>
+<p>我把两条三秒视频的耗时拆开。一条排队 352 秒、生成 125.6 秒，另一条排队 576 秒、生成 93.7 秒。只展示生成时长，快慢顺序恰好相反。</p>
+<p>我的判断是，先让用户知道任务有没有丢、在哪个阶段，再讨论倒计时。后续要按负载分组多次复测，记录排队和生成时长的中位数与第 90 百分位，失败和找不到结果的样本另列。</p>
+<a class="text" href="../cases/station/index.html#speed">查看性能表和交互提案 ↗</a></div>
+<div class="widget"><section class="timer" data-unit="timer" aria-label="比较 H3 两次测试耗时">
+<div class="widget-heading"><strong>H3　/　3 秒镜头</strong><div class="switch" role="group" aria-label="耗时口径"><button aria-pressed="true">含排队</button><button aria-pressed="false">仅生成</button></div></div>
+<div class="delta" aria-live="polite"><span data-value>+192.1</span> 秒 <small>FP8 相对 BF16</small></div>
+<div class="graph-key"><span>排队</span><span>生成</span></div>
+<div class="timebars"></div>
+<p data-explain></p>
+<small class="sim">2026.09.28 · 同提示词、480P、16:9、25 步。每项各一次，排队负载不同。</small>
+</section>
+</div></section>
+<section id="editing" class="wide-unit">
+<p class="label">02　/　模型应用　·　端云对照</p>
+<div class="section-head"><h2>时间码对齐了，<br>动作未必对齐。</h2><p>《青衣行》约 01:30，左边是伞，右边是人物的眼神。下一镜如果要接视线，这两格就无法互换。我会先找抬手、撑伞、转头这些动作，再比较人物朝向、景别和落点。</p></div>
+<figure class="evidence"><a href="../../media/qyx1.mp4#t=87"><img loading="lazy" src="../../media/qyx1-ab.jpg" alt="同一时刻，左侧是伞面，右侧是眼神"></a><figcaption>《青衣行》端侧复测　/　原片归相应创作者　　<a class="text" href="../../media/qyx1.mp4#t=87">从 01:27 看上下文 ↗</a></figcaption></figure>
+<div class="duo"><div><h3>对照《卡》的两条生产路线</h3><p>我用 MAGI-2 云端版试关键对白，另做 Siltok 本地版本。先关心视线和停顿能否接入下一镜，再决定是否需要更复杂的生成设置。</p><a class="text" href="../../media/compare.mp4">看 20 秒制作对照 ↗</a></div>
+<div><h3>给工作站的建议</h3><p>跨资产定方向，可以先做云端样片。反复试同一动作，可以本地固定参数做变体。保留头尾帧和可剪区间，避免把名义时长直接当可用时长。</p></div></div></section>
+<section id="board" class="wide-unit">
+<p class="label">03　/　产品拆解　·　2026.10 项目观察</p>
+<div class="section-head"><h2>写了 4K，<br>拿到的为什么是 480p 档？</h2><p>我复查一组 LibTV 项目记录。提示词写到超高清，但 18 条任务设置在 480p 档，实际文件为 864 × 496。文字描述影响画面意图，导出规格仍由任务设置决定。</p></div>
+<div class="change-log">
+<div><small>Flova　/　开始</small><h3>在哪一步停下来等我</h3><p>在当时的项目里，我可以从最近项目或创意开始。只有说明剧本、角色、分镜哪些环节会等人确认，用户才知道该把多少决定交给工具。</p></div>
+<div><small>LibTV　/　建设镜头</small><h3>给每一格留一张规格单</h3><p>让首帧、提示词、设备档位和输出规格分别可见。在确认前呈现最终尺寸、时长和额外处理步骤，避免把提示词里的愿望当成实际参数。</p></div>
+<div><small>传统剪辑　/　交付</small><h3>把对齐单位换成镜头</h3><p>剪辑时，我按镜号追版本、找缺口、接动作。AI 视频工具也需要保留这一层关系，方便退回前一版，只替换一个镜头。</p></div></div>
+<p class="footnote">依据个人项目快照和交付文件复核。这里只讨论当时的工作流，其他版本需另验。</p></section>
+<section id="cost" class="spread">
+<div><p class="label">04　/　成本估算方法</p><h2>出了十版，只用两版。<br>成本应该除以几？</h2>
+<p>做采购判断时，单条生成便宜，可能被重做和挑片的时间抵消。我先把同一周期的设备分摊、算力和返工人力加在一起，再除以最终能交付的镜头数。</p><p>一条夜景镜头的后半段如果已经全黑，还需要按可剪秒数复查。不同长度和质量要求的镜头，分开比较。</p><p class="footnote">演算器使用虚构成本点，供比较口径，不含报价、内部成本或投放数据。</p></div>
+<div class="widget cost" data-unit="cost"><div class="widget-heading"><strong>每条可用镜头的成本</strong><span>示例 · 成本点</span></div>
+<label>同周期总成本<input data-budget type="number" min="0" max="1000000" step="1" value="100"></label>
+<label>生成条数<input data-count type="number" min="1" max="10000" step="1" value="10"></label>
+<label>可交付条数<input data-used type="number" min="0" max="10000" step="1" value="2"></label>
+<div class="output" aria-live="polite"></div><button class="reset">恢复示例 ↺</button></div></section>
+<section id="memory" class="wide-unit"><p class="label">05　/　个人智能体　·　迭代手记</p><div class="section-head"><h2>长期记忆要能被推翻。</h2><p>一次审片时，我愿意逐帧检查，不代表每次交付都愿意慢慢来。把“做过一件事”变成“这个人一向如此”，下一轮推荐就可能沿着错误的方向越走越远。</p></div>
+<div class="duo"><div><h3>给一条记忆保留三个位置</h3><p>原始观察说明发生了什么，解释说明可能意味着什么，反例说明这个推断在哪里失效。改了解释，仍然能找到最初的观察。</p></div><div><h3>决定要不要主动打扰</h3><p>一次感想先放在观察里。它和项目、资料反复交叉时，可以建议一个问题。要开始执行，仍需明确意图和用户确认。</p></div></div>
+<div class="links"><a href="../cases/agent/index.html#architecture" class="text">查看系统设计 ↗</a><a href="../lab/index.html#mirror">尝试推翻一条判断 ↗</a></div></section>
+<section id="planned" class="wide-unit">
+<p class="label">研究计划　/　尚未完成</p><h2>下一轮要验证什么？</h2>
+<div class="measures"><div><b>多智能体一定更省事吗？</b><p>给单一助手和多角色流程同一份任务，比较人工补充上下文、重复检索、返工和总交付时间。</p></div>
+<div><b>谁需要一块完整画布？</b><p>让初次使用者和专业创作者各做一次单镜任务与多镜续作，观察他们在哪里需要版本、依赖和批量操作。</p></div>
+<div><b>更便宜的生成会改变什么？</b><p>保持可用标准一致，分别计算找资料、写输入、候选筛选和交付修订占用的时间。</p></div></div></section>
+</div>
+</main>
+<footer><div class="wrap"><a href="../index.html">石根洁　/　Genjie Shi</a><a href="../cases/index.html">产品案例</a><a href="../lab/index.html">产品实验室</a><a href="../research/index.html">研究手记</a><a href="../../index.html">AI Director Studio ↗</a><a href="#top">回到顶部 ↑</a></div></footer>
+</body></html>

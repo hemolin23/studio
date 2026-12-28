@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FrameCheck　/　石根洁 Genjie Shi</title>
+<meta name="theme-color" content="#ffffff"><meta name="description" content="石根洁 Genjie Shi，AI Video Architect。生成式 AI 产品、创作工具、个人智能体与商业工作流，含真实项目分析、可交互原型和研究手记。">
+<link rel="canonical" href="https://hemolin23.github.io/studio/product/cases/framecheck/">
+<meta property="og:title" content="FrameCheck　/　石根洁 Genjie Shi"><meta property="og:description" content="石根洁 Genjie Shi，AI Video Architect。生成式 AI 产品、创作工具、个人智能体与商业工作流，含真实项目分析、可交互原型和研究手记。"><meta property="og:type" content="website"><meta property="og:url" content="https://hemolin23.github.io/studio/product/cases/framecheck/"><meta property="og:image" content="https://hemolin23.github.io/studio/media/sunrise.jpg">
+<link rel="icon" href="../../sign.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../design.css?v=26d4"><script src="../../app.js?v=26d4" defer></script>
+</head><body id="top" class="page-framecheck">
+<a class="skip" href="#content">跳到正文</a>
+<header><div class="wrap mast"><a class="logo" href="../../index.html" aria-label="石根洁，产品主页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 7h8L9 29H1z" fill="#123d5d"/><path d="M22 3h8l-7 22h-8z" fill="#4081a7"/></svg>石根洁<small>GENJIE SHI</small></a>
+<nav id="navigation" aria-label="网站导航"><a href="../../cases/index.html" aria-current="page">产品案例</a><a href="../../lab/index.html">智能体与实验</a><a href="../../research/index.html">产品研究</a><a href="../../index.html#about">关于我</a><a href="../../index.html" class="mobile-home">产品首页</a><a href="../../../index.html" class="jump-director">导演作品 ↗</a></nav>
+<a class="download" href="../../portfolio.pdf" download="石根洁_AI产品经理_产品作品集.pdf" aria-label="下载产品作品集 PDF">作品集 PDF <span>↓</span></a>
+<button id="menu" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button></div></header>
+<main id="content"><div class="wrap crumbs"><a href="../../index.html">产品首页</a><span>/</span><a href="../../cases/index.html">全部案例</a><span>/</span><b>FrameCheck</b></div><div class="article wrap">
+<div class="case-overview"><div><p class="label">03　/　FRAMECHECK</p><h1>拍“摘眼镜”，<br>先看看眼镜在哪。</h1><p class="lead">一条五秒的动作，第一帧已经演完一半。与其等出片才发现，我想在生成前就留给创作者一次改主意的机会。</p></div>
+<aside><b>独立开发　/　首帧预检 0.1</b><span>需求定义 · 规则设计 · 前端原型</span><p>支持手动标注、冲突提示和 Markdown 镜头单导出。未接入图像识别，节省的生成次数待验证。</p><a class="text" href="../../../preflight.html">打开完整工具 ↗</a></aside></div>
+<section id="evidence" class="wide-unit">
+<p class="label">01　/　原始试镜</p>
+<div class="section-head"><h2>我把动作的结果，<br>交给模型当成了起点。</h2><p>在原创短片《卡》里，我想拍周导摘下眼镜，用镜腿指向银幕。回到那张共用的参考图，才发现眼镜早已拿在手里。先检查输入，比继续切换模型更有用。</p></div>
+<figure class="evidence"><img src="../../../media/teaching-screen-test.jpg" alt="五个模型的试镜和右下方的共用参考图，周导手中已握住眼镜"><figcaption>五次试镜的分辨率、配音等条件不同。这里只用右下角的共用首帧，定位动作的起点。</figcaption></figure>
+</section>
+<section class="spread" id="try-frame"><div><p class="label">02　/　产品决策</p><h2>同一帧，可以有两种用法。</h2>
+<p>要让观众看到完整的“摘”，就换到眼镜还戴在脸上的一帧。如果上一镜已经摘完，手握眼镜恰好能接上。只看道具位置就判错，会把正常的接戏也拦住。</p>
+<p>第一版让创作者自己确认镜头意图和道具状态。规则只提醒冲突，保留继续试镜的选择。能把这条判断连同镜号一起导出，比再弹一次通用警告更方便复核。</p>
+<div class="links"><a class="text" href="../../../preflight.html">标记自己的首帧并导出 ↗</a><a href="../../../index.html#card">看《卡》全片 ↗</a></div></div>
+<div class="widget"><section class="frame-demo" data-unit="frame" aria-label="检查首帧动作">
+<div class="widget-heading"><strong>FrameCheck</strong><span>手动标记 · 规则预检</span></div>
+<div class="frame-view"><div class="crop"><img loading="lazy" src="../../../media/teaching-screen-test.jpg" alt="《卡》的参考首帧，周导已手握眼镜"></div><div><small>《卡》　/　参考首帧</small><h4>周导摘下眼镜</h4><p>检查这个动作能不能从第一帧完整发生。</p></div></div>
+<label>镜头意图<select data-goal><option>完整拍下摘眼镜</option><option>接上一镜，举起眼镜</option></select></label>
+<label>首帧假设<select data-first><option>眼镜已经在手里</option><option>眼镜还戴在脸上</option><option>手刚碰到镜腿</option></select></label>
+<div class="frame-output" aria-live="polite"><b data-status></b><p data-advice></p></div>
+<button class="text" data-fix>保留首帧，改动作 →</button>
+</section>
+</div></section>
+<section class="wide-unit" id="test"><p class="label">03　/　验证方案</p><div class="section-head"><h2>加一步预检，<br>真的会少返工吗？</h2><p>下一轮用难度相近的镜头交叉试拍。每位创作者一组只看文字提醒，另一组使用预检。交换先后顺序，固定生成模型和判断标准。独立记录首条可用、误报、标记时间与重跑次数。</p></div>
+<div class="widget" data-unit="trial">
+<div class="widget-heading"><strong>试镜记录单</strong><span>空白模板 · 仅在本页处理</span></div>
+<form class="trial-form">
+<label>条件<select name="arm"><option>文字提醒</option><option>首帧预检</option></select></label>
+<label>镜号<input name="shot" maxlength="20" placeholder="例如 07" required></label>
+<label>首次生成<select name="first"><option>可用</option><option>不可用</option></select></label>
+<label>误报<select name="flag"><option>无</option><option>有</option><option>未判断</option></select></label>
+<label>重跑次数<input name="runs" type="number" min="0" max="999" placeholder="次" required></label>
+<label>标记用时<input name="seconds" type="number" min="0" max="9999" placeholder="秒" required></label>
+<button class="btn" type="submit">记录这一镜 ＋</button>
+</form>
+<div class="trial-status" role="status">还没有记录。先填一镜，导出后可保存在本机。</div>
+<div class="feedback"><button data-export disabled class="text">导出记录 ↓</button><button data-undo disabled>撤回上一条</button></div></div>
+<p class="footnote">这是供后续试用的记录工具。数据只存在当前页面，刷新后清空。先导出再关闭。</p></section>
+</div>
+<div class="case-next wrap"><a href="../../cases/index.html">← 所有案例</a><a class="text" href="../../cases/workflow/index.html">下一篇　AI Commercial Workflow →</a></div></main>
+<footer><div class="wrap"><a href="../../index.html">石根洁　/　Genjie Shi</a><a href="../../cases/index.html">产品案例</a><a href="../../lab/index.html">产品实验室</a><a href="../../research/index.html">研究手记</a><a href="../../../index.html">AI Director Studio ↗</a><a href="#top">回到顶部 ↑</a></div></footer>
+</body></html>

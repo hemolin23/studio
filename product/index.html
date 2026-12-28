@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 产品经理 · AI Native Builder　/　石根洁 Genjie Shi</title>
+<meta name="theme-color" content="#ffffff"><meta name="description" content="石根洁 Genjie Shi，AI Video Architect。生成式 AI 产品、创作工具、个人智能体与商业工作流，含真实项目分析、可交互原型和研究手记。">
+<link rel="canonical" href="https://hemolin23.github.io/studio/product/">
+<meta property="og:title" content="AI 产品经理 · AI Native Builder　/　石根洁 Genjie Shi"><meta property="og:description" content="石根洁 Genjie Shi，AI Video Architect。生成式 AI 产品、创作工具、个人智能体与商业工作流，含真实项目分析、可交互原型和研究手记。"><meta property="og:type" content="website"><meta property="og:url" content="https://hemolin23.github.io/studio/product/"><meta property="og:image" content="https://hemolin23.github.io/studio/media/sunrise.jpg">
+<link rel="icon" href="./sign.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./design.css?v=26d4"><script src="./app.js?v=26d4" defer></script>
+</head><body id="top" class="page-home">
+<a class="skip" href="#content">跳到正文</a>
+<header><div class="wrap mast"><a class="logo" href="./index.html" aria-label="石根洁，产品主页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 7h8L9 29H1z" fill="#123d5d"/><path d="M22 3h8l-7 22h-8z" fill="#4081a7"/></svg>石根洁<small>GENJIE SHI</small></a>
+<nav id="navigation" aria-label="网站导航"><a href="#cases" data-section>产品案例</a><a href="#lab" data-section>智能体与实验</a><a href="#research" data-section>产品研究</a><a href="#about" data-section>关于我</a><a href="./../index.html" class="jump-director">导演作品 ↗</a></nav>
+<a class="download" href="./portfolio.pdf" download="石根洁_AI产品经理_产品作品集.pdf" aria-label="下载产品作品集 PDF">作品集 PDF <span>↓</span></a>
+<button id="menu" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button></div></header>
+<main id="content"><section class="wrap hero" id="intro">
+<div class="hero-copy"><p class="eyebrow"><span></span> AI PRODUCT MANAGER　/　AI NATIVE BUILDER</p>
+<h1>石根洁 <span>Genjie Shi</span></h1>
+<h2>从真实需求出发，<br>把 AI 能力变成可用的产品。</h2>
+<p class="lead">我既用 AI 拍片，也为创作者设计工具。从端侧视频工作站到个人智能体，我会把工作中反复遇到的问题做成原型，再带回真实任务里检验。</p>
+<div class="hero-cta"><a class="btn" href="#cases">查看产品案例 <span>↓</span></a><a class="text" href="#lab">体验产品 <span>↗</span></a></div>
+</div>
+<div id="playground"><div class="playground" data-switch>
+<div class="head-switch" role="group" aria-label="切换三个产品原型">
+<button data-view="station" aria-pressed="true">Siltok</button><button data-view="agent" aria-pressed="false">Personal Agent</button><button data-view="frame" aria-pressed="false">FrameCheck</button>
+</div>
+<div class="demo-title"><b><i></i> 可交互原型</b><small>INTERACTIVE PROTOTYPE</small></div>
+<div class="demo-stage">
+<div data-panel="station"><section class="station" data-unit="station" aria-label="端云任务路由交互提案">
+<div class="shot-top"><span><b>Siltok</b>　/　镜头工作台</span><div class="switch" aria-label="生成方式" role="group"><button aria-pressed="true">本地</button><button aria-pressed="false">云端</button></div></div>
+<div class="shot-view"><img src="./../media/sunrise.jpg" alt="《第七次日出》的弥娅回望海岸"><div class="shot-tag"><i></i> SHOT　07</div>
+<div class="shot-bottom"><span>第七次日出</span><small>16:9　 /　 00:03</small></div></div>
+<div class="shot-info"><div aria-live="polite"><b data-h>本地试镜 · 固定参数，多次调整</b><p data-p>素材留在本机。先看弥娅回头的时机，再决定是否精修。</p></div><button class="btn" data-run>模拟提交 →</button></div>
+<div class="shot-step" aria-live="polite"><i></i><span>选择素材</span><span>排队</span><span>生成</span><span>验收</span></div>
+<small class="sim">用原创剧照演示状态变化，不上传素材或调用模型。</small>
+</section>
+</div>
+<div data-panel="agent" hidden><section class="agent-demo" data-unit="agent" aria-label="个人智能体信息分类演示">
+<div class="widget-heading"><strong>Personal Agent</strong><span>脱敏情境演示</span></div>
+<div class="switch" role="group" aria-label="信息类型"><button aria-pressed="true">日记片段</button><button aria-pressed="false">收藏资料</button><button aria-pressed="false">明确计划</button></div>
+<div class="agent-thread" aria-live="polite">
+<div><span>01</span><div><b>收到的信息</b><p data-input></p></div></div>
+<div><span>02</span><div><b data-class></b><p data-reason></p></div></div>
+<div><span>03</span><div><b data-action></b><p data-why></p></div></div>
+</div>
+<div class="feedback"><button class="btn" data-ok>保留为问题</button><button data-no>不用跟进</button><button data-reset>重置</button></div>
+<div class="sim" data-receipt role="status">你的选择只改变这一页，刷新后重置。</div>
+</section>
+</div>
+<div data-panel="frame" hidden><section class="frame-demo" data-unit="frame" aria-label="检查首帧动作">
+<div class="widget-heading"><strong>FrameCheck</strong><span>手动标记 · 规则预检</span></div>
+<div class="frame-view"><div class="crop"><img loading="lazy" src="./../media/teaching-screen-test.jpg" alt="《卡》的参考首帧，周导已手握眼镜"></div><div><small>《卡》　/　参考首帧</small><h4>周导摘下眼镜</h4><p>检查这个动作能不能从第一帧完整发生。</p></div></div>
+<label>镜头意图<select data-goal><option>完整拍下摘眼镜</option><option>接上一镜，举起眼镜</option></select></label>
+<label>首帧假设<select data-first><option>眼镜已经在手里</option><option>眼镜还戴在脸上</option><option>手刚碰到镜腿</option></select></label>
+<div class="frame-output" aria-live="polite"><b data-status></b><p data-advice></p></div>
+<button class="text" data-fix>保留首帧，改动作 →</button>
+</section>
+</div>
+</div></div>
+</div>
+<div class="hero-meta"><span>北京交通大学 · 新闻与传播硕士在读</span><span>Flova 创作先锋　/　LibTV 新锐导演　/　AIGC 创作讲师</span><span>北京　·　上海　·　杭州</span></div>
+</section>
+<section class="wrap block workblock" id="cases">
+<div class="head"><div><p class="label">01　/　AI PRODUCTS</p><h2>我解决过哪些产品问题？</h2></div><a class="text" href="./cases/index.html">全部案例 <span>↗</span></a></div>
+<article class="work-row">
+<div class="work-copy">
+<div class="stamp"><span>01</span> Siltok AI Station</div>
+<h3>专业创作者愿意把哪一镜<br class="large">交给本地工作站？</h3>
+<p>导演问“今晚还能再试一次吗”，电商团队在意包装上的字能不能交付。我在硅基词元参与视频工作站的交互设计，用同一镜头拆解等待时间，再从试用反馈里判断先改哪里。</p>
+<ul class="numbers"><li><b>2,910</b>候选账号</li><li><b>750</b>优先跟进</li><li><b>11</b>外部签约试用</li><li><b>816</b>带编号记录</li></ul>
+<p class="footnote">前两项来自账号筛选，签约为 9 月 23 日单独统计。816 行测试记录含重复项，去重口径见详情。</p>
+<div class="links"><a class="text" href="./cases/station/index.html">完整案例 ↗</a><a href="./cases/station/index.html#recovery">恢复任务 →</a><a href="./research/index.html#waiting">模型评测 →</a></div>
+</div>
+<div class="work-art"><section class="timer" data-unit="timer" aria-label="比较 H3 两次测试耗时">
+<div class="widget-heading"><strong>H3　/　3 秒镜头</strong><div class="switch" role="group" aria-label="耗时口径"><button aria-pressed="true">含排队</button><button aria-pressed="false">仅生成</button></div></div>
+<div class="delta" aria-live="polite"><span data-value>+192.1</span> 秒 <small>FP8 相对 BF16</small></div>
+<div class="graph-key"><span>排队</span><span>生成</span></div>
+<div class="timebars"></div>
+<p data-explain></p>
+<small class="sim">2026.09.28 · 同提示词、480P、16:9、25 步。每项各一次，排队负载不同。</small>
+</section>
+</div>
+</article>
+<article class="work-row">
+<div class="work-copy">
+<div class="stamp"><span>02</span> Personal Agent</div>
+<h3>什么时候该帮我，<br>什么时候该安静？</h3>
+<p>当每天的推荐还要我逐条复查，智能体就给我多安排了一份工作。我把长期兴趣、待研究的问题和明确要做的事分开，给每次建议留下确认、暂缓和纠正的入口。</p>
+<p class="proofline">个人长期使用　/　任务提取与反馈修正已实现，跨智能体协作持续验证中。</p>
+<div class="links"><a class="text" href="./cases/agent/index.html">系统设计 ↗</a><a href="./cases/agent/index.html#try-agent">体验原型 →</a><a href="./cases/agent/index.html#changes">迭代记录 →</a></div>
+</div>
+<div class="work-art agent-art"><section class="agent-demo" data-unit="agent" aria-label="个人智能体信息分类演示">
+<div class="widget-heading"><strong>Personal Agent</strong><span>脱敏情境演示</span></div>
+<div class="switch" role="group" aria-label="信息类型"><button aria-pressed="true">日记片段</button><button aria-pressed="false">收藏资料</button><button aria-pressed="false">明确计划</button></div>
+<div class="agent-thread" aria-live="polite">
+<div><span>01</span><div><b>收到的信息</b><p data-input></p></div></div>
+<div><span>02</span><div><b data-class></b><p data-reason></p></div></div>
+<div><span>03</span><div><b data-action></b><p data-why></p></div></div>
+</div>
+<div class="feedback"><button class="btn" data-ok>保留为问题</button><button data-no>不用跟进</button><button data-reset>重置</button></div>
+<div class="sim" data-receipt role="status">你的选择只改变这一页，刷新后重置。</div>
+</section>
+</div>
+</article>
+<article class="work-row">
+<div class="work-copy"><div class="stamp"><span>03</span> FrameCheck　首帧预检</div>
+<h3>还没点生成，<br>动作已被提前演完。</h3>
+<p>拍《卡》时，我要周导摘下眼镜。五个模型试过一轮，再看第一帧，他已经把眼镜拿在手里了。我把这个错误做成一项生成前检查，创作者可以改首帧，也可以改动作。</p>
+<p class="proofline">独立原型　/　手动标记、规则检查、镜头单导出。节省的生成次数与积分待实测。</p>
+<div class="links"><a class="text" href="./../preflight.html">使用完整工具 ↗</a><a href="./cases/framecheck/index.html">产品取舍 →</a></div>
+</div>
+<div class="work-art"><section class="frame-demo" data-unit="frame" aria-label="检查首帧动作">
+<div class="widget-heading"><strong>FrameCheck</strong><span>手动标记 · 规则预检</span></div>
+<div class="frame-view"><div class="crop"><img loading="lazy" src="./../media/teaching-screen-test.jpg" alt="《卡》的参考首帧，周导已手握眼镜"></div><div><small>《卡》　/　参考首帧</small><h4>周导摘下眼镜</h4><p>检查这个动作能不能从第一帧完整发生。</p></div></div>
+<label>镜头意图<select data-goal><option>完整拍下摘眼镜</option><option>接上一镜，举起眼镜</option></select></label>
+<label>首帧假设<select data-first><option>眼镜已经在手里</option><option>眼镜还戴在脸上</option><option>手刚碰到镜腿</option></select></label>
+<div class="frame-output" aria-live="polite"><b data-status></b><p data-advice></p></div>
+<button class="text" data-fix>保留首帧，改动作 →</button>
+</section>
+</div>
+</article>
+<article class="work-row">
+<div class="work-copy"><div class="stamp"><span>04</span> AI Commercial Workflow</div>
+<h3>一份机构材料，<br>怎样写成多条不同的广告？</h3>
+<p>机构需要准确，博主需要保留自己的语气。我用 Claude Code 让选题、策略、文案、审核四个角色共用同一份事实材料，把选角度、核对依据和最终交付留给人。</p>
+<p class="proofline">企业业务实践　/　财经广告内容制作。用时按单条制作环节记录，客户确认和投放另计。</p>
+<div class="links"><a class="text" href="./cases/workflow/index.html">工作流设计 ↗</a><a href="./cases/workflow/index.html#copy">对照两版文案 →</a></div>
+</div>
+<div class="work-art dark-art">
+<div class="metric-title">单条广告内容制作 <span>项目记录</span></div>
+<div class="big-time"><strong>120<sub>min</sub></strong><span>→</span><strong>15<sub>min</sub></strong></div>
+<div class="time-chart"><div><small>原流程</small><i></i><span>约 2 小时</span></div><div><small>多角色协作</small><i></i><span>15 分钟</span></div></div>
+<p class="saving">按 120 分钟估算，制作耗时减少约 <b>87.5%</b></p>
+<div class="tiny-chain"><span>选题</span><i>→</i><span>策略</span><i>→</i><span>文案</span><i>→</i><span>审核</span><i>→</i><b>人工终审</b></div>
+</div></article>
+</section>
+<section class="tint block" id="lab"><div class="wrap">
+<div class="head"><div><p class="label">02　/　PRODUCT LAB</p><h2>我习惯把想法做出来。</h2></div><a class="text" href="./lab/index.html">进入产品实验室 <span>↗</span></a></div>
+<div class="lab-links"><a href="./lab/index.html#signal"><small>01　/　用户分层</small><b>Siltok Signal<span>↗</span></b><p>把适合试用和愿意参与分开判断。</p></a><a href="./lab/index.html#siltok-lab"><small>02　/　质量管理</small><b>Siltok Lab<span>↗</span></b><p>把“生成失败了”变成一张可复测的问题单。</p></a><a href="./lab/index.html#radar"><small>03　/　推荐策略</small><b>Creator Radar<span>↗</span></b><p>用作者自己的历史基线，找出异常表现的新作。</p></a><a href="./lab/index.html#mirror"><small>04　/　长期记忆</small><b>MirrorPath 灵镜<span>↗</span></b><p>加入一条反例，修正 AI 对一个人的理解。</p></a><a href="./lab/index.html#framecheck"><small>05　/　原型开发</small><b>FrameCheck<span>↗</span></b><p>在生成之前检查首帧与下一步动作的冲突。</p></a><a href="./lab/index.html#fifth"><small>06　/　交互叙事</small><b>新生·第五声<span>↗</span></b><p>四个人出发，五个声音请求返航。玩家决定相信谁。</p></a></div>
+<div class="radar-home"><div><p class="eyebrow">CREATOR RADAR　/　筛选策略实验</p><h3>小账号的好内容，<br>怎么被看见？</h3><p>我连续 28 天跟踪 100 个账号。先比较一条新作和这位作者平时的收藏量，再决定是否精读。调高门槛，观察你会漏看什么。</p><a class="text" href="./lab/index.html#radar">看基线与选题库 ↗</a></div><section class="radar" data-unit="radar" aria-label="调整雷达收藏倍数阈值">
+<div class="widget-heading"><strong>博主雷达</strong><span>12.14　/　近 7 天快照</span></div>
+<div class="radar-gate"><label>收藏门槛 <output>1.5×</output><input type="range" min="1" max="3" step=".1" value="1.5" aria-label="收藏门槛倍数"></label><div aria-live="polite"><b data-total>25</b> / 164 条入选</div></div>
+<div class="dot-data"></div>
+<div class="legend"><span>进入精读</span><span>继续观察</span><span>缺基线</span></div>
+<small class="sim">每点代表一条新作，按分区排列。5 条缺少基线，保留在样本中。</small>
+</section>
+</div>
+</div></section>
+<section class="wrap block notes" id="research">
+<div class="head"><div><p class="label">03　/　AI FIELD NOTES</p><h2>模型变了，产品该怎么改？</h2></div><a class="text" href="./research/index.html">阅读研究手记 <span>↗</span></a></div>
+<div class="reading-list">
+<a href="./research/index.html#waiting"><small>01　模型评测</small><b>生成快了 31.9 秒，用户为什么多等了 192.1 秒？</b><span>实测记录　↗</span></a>
+<a href="./research/index.html#editing"><small>02　端云对照</small><b>同一秒停在伞面和眼神上，哪一镜能接下去？</b><span>镜头复测　↗</span></a>
+<a href="./research/index.html#board"><small>03　产品拆解</small><b>提示词写了 4K，交付文件为什么仍是 480p 档？</b><span>工作流拆解　↗</span></a>
+<a href="./research/index.html#cost"><small>04　商业判断</small><b>出了十版，只用两版。成本应该除以几？</b><span>计算方法　↗</span></a>
+<a href="./research/index.html#memory"><small>05　个人智能体</small><b>一条“我最近在想”，怎样避免变成一项待办？</b><span>迭代手记　↗</span></a>
+<a href="./research/index.html#planned"><small>06　开放问题</small><b>增加一个智能体，什么时候反而会更慢？</b><span>研究计划　↗</span></a>
+</div></section>
+<section class="wrap block growth" id="growth">
+<div class="head"><div><p class="label">04　/　BUSINESS &amp; GROWTH</p><h2>技术如何进入真实的业务？</h2></div></div>
+<div class="growth-grid">
+<a href="./cases/station/index.html#trial"><small>01　/　AI 硬件</small><h3>让用户带一镜来</h3><p>从邀测、取回首镜到七天回访，把试用问题转成演示脚本与售后指引。</p><b>市场验证 ↗</b></a>
+<a href="./../archive.html#project-3"><small>02　/　海外创作者</small><h3>让创作者持续投稿</h3><p>北美短剧产品冷启动，累计联系 3,000+ 位创作者。项目期社区创作者活跃度提升 35%。</p><b>创作者生态 ↗</b></a>
+<a href="./cases/workflow/index.html"><small>03　/　机构服务</small><h3>把观点变成选题</h3><p>拆解机构需求，按博主受众区分角度。从脚本终审到发布复盘，逐版核对事实。</p><b>商业内容 ↗</b></a>
+<a href="./../archive.html#optimization"><small>04　/　腾讯小游戏</small><h3>素材和出价分开测</h3><p>负责账户、预算、出价与投放优化。按三类版位整理 964 条去重候选素材，实投另计。</p><b>投放方法 ↗</b></a>
+</div>
+</section>
+<section id="about" class="tint block"><div class="wrap about-grid">
+<div><p class="label">05　/　ABOUT ME</p><h2>我为什么做 AI 产品？</h2>
+<p>起初运营百万粉丝的文旅账号，我每天都在看观众在哪一秒停下来。后来参与海外短剧产品冷启动，换成了另一个问题，创作者在哪一步停下了？</p>
+<p>给机构写商业内容时，最费心的是改了语气，还得守住原来的事实。自己拍短片后，我又发现，多生成几次也救不了一张错误的首帧。这些具体的麻烦，让我开始做工作流和工具。</p>
+<p class="statement">我想让一个人能独立完成一件事，也能在 AI 做错时，亲手把它改回来。</p>
+<div class="links"><a href="./portfolio.pdf">产品作品集 PDF ↗</a></div></div>
+<div class="bio"><h3>工作经历</h3><div><time>2026.09 – 2026.12</time><span><b>北京硅基词元科技</b>用户产品运营经理</span></div><div><time>2025.06 – 2026.06</time><span><b>北京梧桐花开科技</b>AI 应用市场部运营</span></div><div><time>2024.09 – 2025.06</time><span><b>北京世哆睿安科技</b>AI 短剧创作者运营</span></div><div><time>2023.05 – 2024.08</time><span><b>陕西中秦星洋文化传媒</b>MCN 博主 IP 运营</span></div><h3>教育背景</h3><div><time>2025.09 – 2027.06</time><span><b>北京交通大学</b>新闻与传播硕士在读 · 预计 2027 届</span></div><div><time>2019.09 – 2023.06</time><span><b>西安邮电大学</b>网络与新媒体本科 · 综合测评 3 / 42<br>两次国家奖学金</span></div></div></div></section>
+<section id="director" class="director block"><div class="wrap">
+<div class="head"><div><p class="label">06　/　BEYOND PRODUCT</p><h2>我也是这些产品的使用者。</h2></div><a class="text" href="./../index.html">进入导演作品集 <span>↗</span></a></div>
+<p>从写剧本、画分镜到审片和剪辑，我需要知道一条镜头能否接住下一条。三部原创短片，都可以从第一帧看到片尾。</p>
+<div class="cinema">
+<a href="./../index.html#sunrise"><img loading="lazy" src="./../media/sunrise.jpg" alt="弥娅回望海岸"><span>第七次日出 <small>14:10 ↗</small></span></a>
+<a href="./../index.html#oracle"><img loading="lazy" src="./../media/cover.jpg" alt="暮色中母女对望"><span>卜不自占 <small>18:42 ↗</small></span></a>
+<a href="./../index.html#card"><img loading="lazy" src="./../media/lead.jpg" alt="《卡》夜宵戏中的制片人"><span>卡 <small>03:40 ↗</small></span></a>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="./index.html">石根洁　/　Genjie Shi</a><a href="./cases/index.html">产品案例</a><a href="./lab/index.html">产品实验室</a><a href="./research/index.html">研究手记</a><a href="./../index.html">AI Director Studio ↗</a><a href="#top">回到顶部 ↑</a></div></footer>
+</body></html>

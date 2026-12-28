@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Siltok AI Station　/　石根洁 Genjie Shi</title>
+<meta name="theme-color" content="#ffffff"><meta name="description" content="石根洁 Genjie Shi，AI Video Architect。生成式 AI 产品、创作工具、个人智能体与商业工作流，含真实项目分析、可交互原型和研究手记。">
+<link rel="canonical" href="https://hemolin23.github.io/studio/product/cases/station/">
+<meta property="og:title" content="Siltok AI Station　/　石根洁 Genjie Shi"><meta property="og:description" content="石根洁 Genjie Shi，AI Video Architect。生成式 AI 产品、创作工具、个人智能体与商业工作流，含真实项目分析、可交互原型和研究手记。"><meta property="og:type" content="website"><meta property="og:url" content="https://hemolin23.github.io/studio/product/cases/station/"><meta property="og:image" content="https://hemolin23.github.io/studio/media/sunrise.jpg">
+<link rel="icon" href="../../sign.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../design.css?v=26d4"><script src="../../app.js?v=26d4" defer></script>
+</head><body id="top" class="page-station">
+<a class="skip" href="#content">跳到正文</a>
+<header><div class="wrap mast"><a class="logo" href="../../index.html" aria-label="石根洁，产品主页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 7h8L9 29H1z" fill="#123d5d"/><path d="M22 3h8l-7 22h-8z" fill="#4081a7"/></svg>石根洁<small>GENJIE SHI</small></a>
+<nav id="navigation" aria-label="网站导航"><a href="../../cases/index.html" aria-current="page">产品案例</a><a href="../../lab/index.html">智能体与实验</a><a href="../../research/index.html">产品研究</a><a href="../../index.html#about">关于我</a><a href="../../index.html" class="mobile-home">产品首页</a><a href="../../../index.html" class="jump-director">导演作品 ↗</a></nav>
+<a class="download" href="../../portfolio.pdf" download="石根洁_AI产品经理_产品作品集.pdf" aria-label="下载产品作品集 PDF">作品集 PDF <span>↓</span></a>
+<button id="menu" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button></div></header>
+<main id="content"><div class="wrap crumbs"><a href="../../index.html">产品首页</a><span>/</span><a href="../../cases/index.html">全部案例</a><span>/</span><b>Siltok AI Station</b></div><div class="article wrap">
+<div class="case-overview"><div><p class="label">01　/　SILTOK AI STATION</p><h1>三秒的镜头，<br>为什么要等十一分钟？</h1>
+<p class="lead">我在北京硅基词元参与端侧 AI 视频工作站的产品设计和模型评测，负责创作者试用和反馈。评估这台设备，我从创作者能不能按时拿回下一镜开始。</p></div><aside><b>用户产品运营经理</b><span>2026.09 – 2026.12</span><p>用户研究、评测和渠道支持已开展。网页中的任务路由与恢复是为说明设计取舍重做的交互提案。</p></aside></div>
+<div class="quick"><a href="#route">端云选择</a><a href="#speed">耗时实测</a><a href="#recovery">任务恢复</a><a href="#research">用户研究</a><a href="#decide">需求取舍</a><a href="#trial">试用交付</a></div>
+<section id="route" class="spread">
+<div><p class="label">01　/　场景选择</p><h2>这次要快出第一版，还是反复改同一镜？</h2>
+<p>做一条新片时，我会借云端工具先把脚本、角色和场景连起来。等导演定了表演，再在本地固定参数，每轮只改一个动作。素材未获上传许可时，保留在本机。</p>
+<p>我建议把“快速试镜”和“精细生成”放在前面。用户先看短镜能不能剪，确认以后再增加分辨率或步数，设备差异留给默认设置处理。</p><a class="text" href="../../research/index.html#editing">看端云对照片 ↗</a></div>
+<div class="widget"><section class="station" data-unit="station" aria-label="端云任务路由交互提案">
+<div class="shot-top"><span><b>Siltok</b>　/　镜头工作台</span><div class="switch" aria-label="生成方式" role="group"><button aria-pressed="true">本地</button><button aria-pressed="false">云端</button></div></div>
+<div class="shot-view"><img src="../../../media/sunrise.jpg" alt="《第七次日出》的弥娅回望海岸"><div class="shot-tag"><i></i> SHOT　07</div>
+<div class="shot-bottom"><span>第七次日出</span><small>16:9　 /　 00:03</small></div></div>
+<div class="shot-info"><div aria-live="polite"><b data-h>本地试镜 · 固定参数，多次调整</b><p data-p>素材留在本机。先看弥娅回头的时机，再决定是否精修。</p></div><button class="btn" data-run>模拟提交 →</button></div>
+<div class="shot-step" aria-live="polite"><i></i><span>选择素材</span><span>排队</span><span>生成</span><span>验收</span></div>
+<small class="sim">用原创剧照演示状态变化，不上传素材或调用模型。</small>
+</section>
+</div></section>
+<section id="speed" class="spread">
+<div><p class="label">02　/　评测口径</p><h2>模型跑完的时刻，<br>和用户拿回结果的时刻。</h2>
+<p>同样的提示词和 3 秒镜头，FP8 一次生成比 BF16 快 31.9 秒。把排队算回去，FP8 的总等待多出 192.1 秒。当时队列负载不同，这组样本适合排查体验，不能用于模型排名。</p>
+<p>我把排队和生成时间拆开记录，另外保留取回与播放状态。失联样本单列，否则只看成功任务的平均值，会漏掉最需要解决的问题。</p></div>
+<div class="widget"><section class="timer" data-unit="timer" aria-label="比较 H3 两次测试耗时">
+<div class="widget-heading"><strong>H3　/　3 秒镜头</strong><div class="switch" role="group" aria-label="耗时口径"><button aria-pressed="true">含排队</button><button aria-pressed="false">仅生成</button></div></div>
+<div class="delta" aria-live="polite"><span data-value>+192.1</span> 秒 <small>FP8 相对 BF16</small></div>
+<div class="graph-key"><span>排队</span><span>生成</span></div>
+<div class="timebars"></div>
+<p data-explain></p>
+<small class="sim">2026.09.28 · 同提示词、480P、16:9、25 步。每项各一次，排队负载不同。</small>
+</section>
+</div></section>
+<section class="record-band">
+<div><p class="label">数据复核　/　另一组性能表</p><h3>从 816 行到 614 条有效耗时。</h3><p>五张表中，816 行带有测试编号。有一张是从其他表摘出的问题样本，排除后只汇总四张独立表。一次生成可以耗时很短，仍然无法交付。质量要逐镜另验。</p></div>
+<div><div class="record-sum"><b>702</b> 条独立性能表记录</div><div class="strip-chart" aria-hidden="true"><i style="width:87.464%"></i><i style="width:11.396%"></i><i style="width:1.14%"></i></div><div class="legend"><span>614 有效耗时</span><span>80 未测或空值</span><span>8 失败或异常</span></div></div>
+</section>
+<section id="recovery" class="spread">
+<div><p class="label">03　/　故事板和批量任务</p><h2>只补失败的那一镜。</h2><p>一次 INT8 实测排队超过 1,000 秒后，记录从列表消失。画廊没有输出，界面也没说发生了什么。这个时候“再生成一次”可能让任务跑两遍。</p>
+<p>我的方案是先查原编号。确认失败后，再沿用素材和参数只重试这一镜。恢复后的结果仍要能打开、能播放，最后由创作者验收。</p>
+<a class="text" href="../../../index.html#studio">试片长冲突和首镜验收 ↗</a></div>
+<div class="widget"><section class="recovery" data-unit="recovery" aria-label="单镜失败恢复模拟">
+<div class="widget-heading"><strong>《卡》　/　批量任务</strong><button class="reset">重置 ↺</button></div>
+<div class="takeboard"><div><img loading="lazy" src="../../../media/lead.jpg" alt="制片人"><p>06 · 可预览</p></div><div><img loading="lazy" src="../../../media/proposal.jpg" alt="实习生提案"><p data-job>07 · 状态未知</p></div><div><img loading="lazy" src="../../../media/dinner.jpg" alt="夜宵"><p>08 · 待生成</p></div></div>
+<div class="row-action"><p aria-live="polite" data-result></p><button class="btn" data-next></button></div>
+</section>
+<p class="sim">编号和结果为演示，用《卡》的三张剧照重建。未接入生产系统。</p></div>
+</section>
+<section id="research" class="wide-unit"><p class="label">04　/　创作者冷启动</p><div class="section-head"><h2>先看手上的项目，<br>再决定邀请谁。</h2><p>我按平台账号标识合并公开作品。短剧团队带两句连续对白，电商团队带有文字的包装，工作流作者带可以复跑的配置。对方适合试什么、本人愿不愿意试，分别登记。</p></div>
+<div class="sample-grid">
+<div><strong>5,903</strong><b>条公开内容</b><p>对照题材、工具与生产方式，识别重复来源。</p></div>
+<div><strong>2,910</strong><b>个候选账号</b><p>同平台按稳定标识合并，保留代表作。</p></div>
+<div><strong>750</strong><b>个优先跟进</b><p>排出联络顺序，联系和试用状态另记。</p></div>
+<div><strong>11</strong><b>位外部签约测试者</b><p>另一次 9 月 23 日记录，14 位外部意向者中有 11 位签约。</p></div>
+</div>
+<p class="footnote">前三项描述筛选过程。签约统计独立，另有 4 位内部免签。下文 10 月反馈来自单独的测试批次。</p>
+<div class="spread subspread">
+<div><h3>我为什么把部署问题放到试用前？</h3><p>抽看 20 件候选作品的首屏评论，447 条里有 226 条至少涉及一种使用困难。部署与兼容、配置门槛比生成速度更常被提及。我会先确认环境和素材，再安排高成本的远程试镜。</p><p class="footnote">评论允许多标签，只能说明这批样本里哪些问题值得追问。</p></div>
+<div class="bars"><div><span>部署与兼容</span><i aria-hidden="true"><i style="width:100.000%"></i></i><b>104</b></div><div><span>配置门槛</span><i aria-hidden="true"><i style="width:86.538%"></i></i><b>90</b></div><div><span>速度</span><i aria-hidden="true"><i style="width:29.808%"></i></i><b>31</b></div><div><span>成本与价格</span><i aria-hidden="true"><i style="width:26.923%"></i></i><b>28</b></div><div><span>效果与质量</span><i aria-hidden="true"><i style="width:24.038%"></i></i><b>25</b></div><div><span>商业交付</span><i aria-hidden="true"><i style="width:9.615%"></i></i><b>10</b></div></div>
+</div>
+<div class="links"><a class="text" href="../../lab/index.html#signal">演示 Siltok Signal 分层邀测 ↗</a><a href="https://hemolin23.github.io/siltok-cocreate/">查看共创招募站 ↗</a></div></section>
+<section id="decide" class="wide-unit"><p class="label">05　/　需求优先级</p><div class="section-head"><h2>能交付、能找回，<br>再谈批量生成。</h2><p>我按受影响的交付环节整理团队反馈。高频、会阻断生产的问题先复现。只在少数工作流里出现的需求，先找对应团队验证。以下是我的产品判断，未将提案列作已上线功能。</p></div>
+<div class="widget"><section class="priorities" data-unit="priority" aria-label="反馈与优先级取舍">
+<div class="widget-heading"><strong>有效反馈 10 份</strong><span>点选问题查看判断</span></div>
+<div class="issue-body"><div class="issue-rows" role="group" aria-label="产品反馈项"></div><div class="issue-notes" aria-live="polite"></div></div>
+<small class="sim">同一份反馈可能涉及多项。这里只列代表性问题，按每项涉及的反馈份数计数。</small></section>
+</div>
+<div class="links"><a href="../../lab/index.html#siltok-lab" class="text">把异常整理成复测单 ↗</a><a href="../../../index.html#priority">查看更多反馈判断 ↗</a></div></section>
+<section id="trial" class="wide-unit">
+<p class="label">06　/　七天体验与渠道支持</p><div class="section-head"><h2>买设备之前，<br>先看会不会再做一镜。</h2><p>试用的关键节点是独立拿回第一条可用结果。之后确认成片有没有采用、换素材后有没有再来一次，以及哪些内容可以公开。三项分别记录。</p></div>
+<div class="steps"><div><small>体验前</small><b>带哪一镜来</b><p>确认目标、输入素材、授权范围和工作环境。</p></div><div><small>第 1 天</small><b>独立取回首镜</b><p>请创作者找到文件、播放并保存，记录在哪一步需要帮助。</p></div><div><small>第 3 天</small><b>复现第一个异常</b><p>固定输入与参数，对照预期和结果。记录是否通过复测。</p></div><div><small>第 7 天</small><b>看有没有复用</b><p>区分“这一次用了”和“主动换新素材又做了一次”。</p></div></div>
+<div class="duo"><div><h3>怎么验收首镜</h3><p>提议用 30 分钟作为首次观察窗口。分子是独立取回、播放并确认可用的人数，分母是已满窗口的首次有效提交人数。按人去重，保留失败。这个指标还需要实际追踪。</p></div><div><h3>怎么支持销售</h3><p>把使用场景写进售前介绍，门店按一段可演示的任务讲解，售后按提交、等待、取回分流。比较投入时，按每条能交付的镜头算成本。</p></div></div>
+<div class="links"><a class="text" href="../../research/index.html#cost">试算可交付镜头成本 ↗</a><a href="https://hemolin23.github.io/siltok-quickstart-guide/">上手指南 ↗</a></div></section>
+</div>
+<div class="case-next wrap"><a href="../../cases/index.html">← 所有案例</a><a class="text" href="../../cases/agent/index.html">下一篇　Personal Agent →</a></div></main>
+<footer><div class="wrap"><a href="../../index.html">石根洁　/　Genjie Shi</a><a href="../../cases/index.html">产品案例</a><a href="../../lab/index.html">产品实验室</a><a href="../../research/index.html">研究手记</a><a href="../../../index.html">AI Director Studio ↗</a><a href="#top">回到顶部 ↑</a></div></footer>
+</body></html>

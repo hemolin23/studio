@@ -68,34 +68,140 @@ toggles('#howlong',mode=>{
  const max=Math.max(...sums),delta=sums[1]-sums[0];$('#gap').textContent=(delta>0?'+':'')+delta.toFixed(1);
  $('.keys span').hidden=!!mode;
  $('#bars').innerHTML=data.map(([m,q,g],i)=>'<div class="metric">'+m+'<span>'+(mode?'':q+' + '+g+' = ')+'</span><b>'+sums[i].toFixed(1)+' s</b></div><div class="meter" aria-hidden="true"><i style="width:'+(mode?0:q/max*100)+'%"></i><i style="width:'+g/max*100+'%"></i></div>').join('');
- $('#finding').innerHTML=mode?'只看生成，<br>FP8 这次确实更快。':'生成快了 31.9 秒，<br>拿到结果却晚了三分多钟。';
- $('#reading').textContent=mode?'BF16 生成用了 125.6 秒，FP8 用了 93.7 秒。这能回答本次生成花了多久。切换到“含排队”，看看创作者经历的顺序。':'FP8 在队列里多等了 224 秒。如果只展示 93.7 秒的生成时间，创作者没法据此判断要不要继续等。';
+ $('#finding').innerHTML=mode?'只看生成，<br>FP8 这次确实更快。':'生成快了 31.9 秒，<br>拿到结果却晚了 192.1 秒。';
+ $('#reading').textContent=mode?'BF16 生成用了 125.6 秒，FP8 用了 93.7 秒。这能回答本次生成花了多久。切换到“含排队”，看看创作者经历的顺序。':'FP8 在队列里多等了 224 秒。创作者实际要等 669.7 秒才拿到结果。只报 93.7 秒的生成时间，他没法判断今晚还能不能再试一镜。';
 });
-const demo=$('#demo');
-function scenario(i){
- if(i===0){
-  demo.innerHTML='<strong>一条 15 秒的文生视频，要临时加一张参考图。</strong><div class="stage"><code id="spec">文生视频　15 秒</code><button id="switch">加入参考图 →</button></div><p id="details" aria-live="polite">本原型里，文生视频最长 15 秒，图生视频最长 10 秒。点“加入参考图”，看发生了什么。</p><span class="demoMark">原型约束演示　/　不发起真实生成</span>';
-  let flag=false;
-  $('#switch').onclick=()=>{flag=!flag;$('#spec').textContent=flag?'图生视频　10 秒':'文生视频　15 秒';$('#switch').textContent=flag?'撤销更改 ↶':'加入参考图 →';
-  $('#details').textContent=flag?'已改为允许的 10 秒。需要完整 15 秒时可以撤销，或把动作拆成两镜。复测时要看创作者有没有察觉片长变化。':'已恢复原来的文字输入和 15 秒片长。可再次加入参考图。'};
- }else if(i===1){
- demo.innerHTML='<strong>一次完整 INT8 测试排队超过 1,000 秒，任务消失，画廊没有结果，也没出现错误提示。</strong><div class="stage"><code id="job">演示 07　状态未知</code><button id="lookup">查询状态 →</button></div><p aria-live="polite" id="recover">保留输入和原任务编号。先查询任务是否还在运行，避免重复提交。</p><span class="demoMark">异常来自实测，恢复路径为交互提案</span>';
- let step=0;$('#lookup').onclick=()=>{step=(step+1)%3;$('#job').textContent=['演示 07　状态未知','演示 07　已确认失败','演示 08　重新排队'][step];$('#lookup').textContent=['查询状态 →','用原配置重试 →','重看演示 ↶'][step];$('#recover').textContent=['先恢复任务状态，避免重复提交。','模拟返回超时。输入和参数仍在，只有确认失败后才允许重试。','新任务关联到 07，仍可查原记录。只有找到输出文件才记作完成。'][step]};
- }else{
- demo.innerHTML='<strong>提议跟踪“第一次独立完成首镜”。</strong><p>从首次有效提交开始，30 分钟内能独立找回结果、预览并确认镜头可用的创作者数，除以已满观察窗口的首次有效提交人数。按人去重，失败留在分母。</p><p>同时跟踪放弃提交、重复提交和未找回结果的情况。7 天后再看谁用新素材做了下一镜。</p><span class="demoMark">待验证指标　/　尚无上线效果数据</span>';
+// The case study is entirely local. No user data or generation requests leave the browser.
+(()=>{
+const tabs=all('#case-index button'), sections=tabs.map(b=>document.getElementById(b.getAttribute('aria-controls')));
+function selectCase(id,scroll=false){
+ const n=sections.findIndex(p=>p.id===id);
+ if(n<0)return;
+ sections.forEach((p,j)=>{
+  p.hidden=n!==j;
+  tabs[j].setAttribute('aria-selected',String(n===j));tabs[j].tabIndex=n===j?0:-1;
+ });
+ if(scroll){
+  const top=$('#case-index').getBoundingClientRect().top;
+  if(top<70||top>innerHeight*.34)$('#case-index').scrollIntoView({block:'start',behavior:'instant'});
  }
 }
-toggles('#cases',scenario);
+function navigateCase(i){
+ const id=sections[i].id;
+ if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ selectCase(id,true);
+ tabs[i].focus({preventScroll:true});
+}
+tabs.forEach((b,i)=>{
+ b.onclick=()=>navigateCase(i);
+ b.addEventListener('keydown',e=>{
+  const next={Home:0,End:tabs.length-1,ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length}[e.key];
+  if(next===undefined)return;
+  e.preventDefault();navigateCase(next);
+ });
+});
+function followHash(){
+ const route=location.hash.slice(1);
+ if(route==='product'||!route)selectCase('timing');
+ else if(sections.some(s=>s.id===route)){
+  selectCase(route);$('#case-index').scrollIntoView({block:'start',behavior:'instant'});
+ }
+}
+all('.go-case').forEach(a=>a.addEventListener('click',e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();navigateCase(sections.findIndex(p=>p.id===a.hash.slice(1)));
+}));
+addEventListener('hashchange',followHash);
+followHash();
+const demo=$('#demo'),status=$('#status-label');
+let currentScene=0;
+function describe(copy,decision,reason){
+ $('#case-copy').textContent=copy;$('#case-decision').textContent=decision;$('#case-reason').textContent=reason;
+}
+function scenario(i){
+ currentScene=i;
+ if(i===0){
+  describe('一次 INT8 实测排队超过 1,000 秒后，任务消失了。画廊没有文件，界面也没有报错。此时再点生成，可能让同一条任务跑两遍。','先找回状态，再开放重试','保留原编号、首帧和参数。仍在排队就继续等，确认失败后才重试。新旧编号关联，方便复现和核对。');
+  const states=[
+   ['状态未知','07 · 原任务','已经保留输入。先查这条任务还在不在。','查询状态 →'],
+   ['确认失败','07 · 超时','还没有输出。第 06 和 08 镜保持原状。','用原参数重试 →'],
+   ['重新排队','07-R1 · 关联 07','只提交第 07 镜，沿用原来的首帧与规格。','模拟取回结果 →'],
+   ['可预览','07-R1 · 结果已取回','模拟文件已能打开。下一步由创作者判断能否接戏。','再试一次 ↺']
+  ];
+  let step=0;
+  demo.innerHTML='<div class="jobid"><b id="job"></b><small>图生视频　3 s　480P</small></div><p id="recover"></p><button id="lookup"></button>';
+  function change(){
+   const [s,task,desc,label]=states[step];status.textContent=s;$('#job').textContent=task;$('#recover').textContent=desc;$('#lookup').textContent=label;
+  }
+  $('#lookup').onclick=()=>{step=(step+1)%states.length;change()};change();
+ }else if(i===1){
+  describe('设想临时加了一张参考图。原型里，文字输入最长 15 秒，带图最长 10 秒。创作者需要知道这会影响已经安排好的对白。','先确认片长，再切换模式','让人选择缩短或保留原方案，提交前始终能撤销。这里演示的是一组设计约束，实际限制随模型变化。');
+  const states=[
+   ['草稿','文生视频　15 秒','对白按 15 秒编排。试着加入一张参考图。','加入参考图 →'],
+   ['等待确认','图生视频　限 10 秒','要缩短 5 秒。也可以保留原来的 15 秒文字方案。','确认改为 10 秒 →'],
+   ['已调整','图生视频　10 秒','参考图已加入。提交前仍然可以恢复文字方案。','撤销更改 ↶']
+  ];
+  let step=0;
+  demo.innerHTML='<div class="jobid"><b id="spec"></b><small>第 07 镜</small></div><p id="details"></p><button id="switch"></button><button id="keep" hidden>保留原方案</button>';
+  function change(){
+   const [s,spec,desc,title]=states[step];status.textContent=s;$('#spec').textContent=spec;$('#details').textContent=desc;$('#switch').textContent=title;$('#keep').hidden=step!==1;
+  }
+  $('#switch').onclick=()=>{step=(step+1)%3;change()};$('#keep').onclick=()=>{step=0;change();$('#switch').focus({preventScroll:true})};change();
+ }else{
+  status.textContent='待验收';
+  describe('我会观察第一次有效提交后，创作者能否在 30 分钟内独立找回文件、播放并确认镜头可用。把提交成功当成终点，会漏掉找不到结果的人。','指标提案 · 首镜独立完成率','分母是已满 30 分钟观察期的首次有效提交人数，按人去重，失败保留。另记重复提交、求助和七天内用新素材复用的情况。');
+  demo.innerHTML='<div class="jobid"><b>模拟首镜验收</b><small>待验证指标</small></div><div class="accept-list"><label><input type="checkbox">独立取回</label><label><input type="checkbox">可以播放</label><label><input type="checkbox">确认可用</label></div><p id="accept-msg"></p>';
+  const boxes=all('.accept-list input');
+  function inspect(){
+   const c=boxes.filter(b=>b.checked).length;status.textContent=c===3?'验收通过':'待验收';
+   $('#accept-msg').textContent=c===3?'三项均满足，若在 30 分钟内完成，才计入分子。':c+' / 3　勾选符合的条件，看看这条是否通过。';
+  }
+  boxes.forEach(c=>c.onchange=inspect);inspect();
+ }
+}
+toggles('#cases',scenario);$('#reset-board').onclick=()=>scenario(currentScene);
+const signals=[['部署与兼容',104],['配置门槛',90],['速度',31],['成本与价格',28],['效果与质量',25],['商业交付',10]];
+$('#signals').innerHTML=signals.map(([label,count])=>'<div><span>'+label+'</span><i aria-hidden="true" style="--count:'+count/104*100+'%"></i><b>'+count+'</b></div>').join('');
+const invite=[
+ ['能接上上一镜吗？','请导演带一组连续对白，保留上一镜的尾帧，比较人物、视线与动作能否接上。'],
+ ['这条商品片能交给客户吗？','带同一件商品和两个机位。先核对包装文字与形状，再问哪些问题必须重做。'],
+ ['别人能跑出同一条吗？','请作者带一份常用配置，换一台设备复现。记录依赖、等待时间和最先需要帮助的步骤。']
+];
+toggles('#people-switch',i=>$('#people-note').innerHTML='<b>'+invite[i][0]+'</b><p>'+invite[i][1]+'</p>');
+const feedback=[
+ ['成片可交付',8,'先定验收线','字错一处，整条商品片就要重做。','画面够漂亮，包装上的字却变了。我先把标签、产品结构、人物外形列为逐镜核对项。','固定同一套素材复测，分别记录能直接交付、能局部修正、必须重做的镜头。'],
+ ['稳定与恢复',5,'优先保障生产','刷新页面，上一条还在吗？','中断后看不到结果，创作者无法判断是否还要等。先保住原任务和已有产物，再允许单镜重试。','分别模拟断线与超时。检查刷新后能否找回、重试是否只生成一个新任务。'],
+ ['等待可预期',5,'先分清当前阶段','还来得及再试一条吗？','相同的生成耗时，排队可能完全不同。分开展示队列和生成，避免给出失真的精确倒计时。','在不同负载下记录排队和生成耗时，观察误判失败、重复提交和主动放弃。'],
+ ['提示词遵循',5,'先分开验证变量','没做对动作，还是第一帧就错了？','先看首帧是否给了动作发生的空间。固定人物、景别和模型，每轮只换一句动作要求。','按起点、执行和落点逐项核对。对照失败镜头，确定要改提示、首帧还是模型。'],
+ ['失败说明',4,'先让用户知道怎么继续','一句“生成失败”，还不够。','输入冲突、运行超时和结果取回失败，下一步各不相同。提示里给出可执行的操作。','请创作者不借助客服，判断该改输入、查状态，还是重新取回已有文件。'],
+ ['批量队列',2,'先小规模试用','一组分镜，能少守多久？','把重复提交多的团队单独找出来。先做一组分镜的队列与单镜重试，再决定是否扩展无人值守。','同一批素材对比手动和队列操作，记录人工介入次数、漏片与返工。'],
+ ['角色素材库',1,'先查复用频率','重复上传，值得单做一个库吗？','先观察同一角色在几个项目中出现，试着把最近用过的素材放在手边。','记录重复上传和误选版本的次数。只有跨项目复用稳定出现，再讨论独立资产库。']
+];
+$('#feedback-rows').innerHTML=feedback.map(([name,count])=>'<button type="button" aria-pressed="false"><span>'+name+'</span><i aria-hidden="true">'+Array.from({length:10},(_,i)=>'<i class="'+(i<count?'hit':'')+'"></i>').join('')+'</i><b>'+count+' / 10</b></button>').join('');
+toggles('#feedback-rows',i=>{
+ const [name,count,what,title,body,verify]=feedback[i];
+ const area=$('#priority-detail');
+ area.innerHTML='<small>'+name+'　'+count+'/10　 /　'+what+'</small><h3>'+title+'</h3><p>'+body+'</p><div class="pencil"><b>我会这样验证</b><p>'+verify+'</p></div><a class="go-case" href="#delivery">看七天试用流程 <span>→</span></a>';
+ area.querySelector('a').onclick=e=>{if(e.metaKey||e.shiftKey||e.altKey||e.ctrlKey)return;e.preventDefault();navigateCase(4)};
+});
+const scripts=[
+ ['今天还能再试一镜吗？','从导演等结果的空档切入，拆开排队和生成。','我只想让她慢一点回头。再试一次，今晚还能交片吗？',['“本地生成不用等”','改为比较同一镜从提交到取回的完整时间。']],
+ ['这台工作站值不值得买？','把比较单位从一次生成换成一条可交付镜头。','同一条商品片，出了十版只用了两版。你会把成本除以几？',['“本地一定更便宜”','补上使用频率、设备分摊和返工条件，再由人复核。']]
+];
+toggles('#audiences',i=>{
+ $('#agent-lines').innerHTML=['选题','策略','文案','审核'].map((name,j)=>'<div><small>0'+(j+1)+'</small><b>'+name+'</b><p>'+(j===3?'<del>'+scripts[i][j][0]+'</del> '+scripts[i][j][1]:scripts[i][j])+'</p></div>').join('');
+});
+})();
 
 const journey=[
  ["我想让主角摘眼镜，要准备几张图？","先问要拍动作的全过程，还是接上一个镜头。邀请对方带一张可用首帧和一句动作描述。","核对参考图能否使用，约定试用任务、开始时间和反馈方式。"],
  ["生成显示完成了，文件去了哪里？","让创作者在自己的设备上找到结果，打开、播放并保存一份。若找不到，先按任务编号查状态。","分开记录能提交、能取回、能打开。完成提交只说明第一步走通。"],
  ["这条能播放，可是下一镜接不上。","请对方指出第一帧不对的地方。对照前一镜尾帧，区分视线错位、手部动作和生成失败。","保留输入、参数、期望与实际表现，按同一任务复现并向研发反馈。"],
- ["这条我想留在自己的片子里。","请创作者确认哪条成片会采用，哪些可以给团队看，哪些可以公开。将使用许可和体验反馈分别记录。","按作品去重，登记授权范围。只有拿到公开许可的成片才进入对外案例。"]
+ ["这条我想留在自己的片子里。","询问哪一镜进入成片，有没有换一组素材再试。最后单独确认是否可以公开。","采用、复用、公开授权分别登记。只有拿到公开许可的成片才进入对外案例。"]
 ];
 toggles('#journey',i=>{const [quote,step,check]=journey[i];$('#trial-detail').innerHTML='<h4>“'+quote+'”</h4><div><b>我会怎么做</b><p>'+step+'</p></div><div><b>我会核对什么</b><p>'+check+'</p></div>'});
 
-const mainNav=all('#links a');
+const mainNav=all('#links a[href^="#"]');
 const updateNav=()=>{let current=null;for(const a of mainNav){const s=$(a.hash);if(s&&s.getBoundingClientRect().top<=innerHeight*.32)current=a}
  mainNav.forEach(a=>a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))};
 addEventListener('scroll',updateNav,{passive:true});addEventListener('resize',updateNav);updateNav();

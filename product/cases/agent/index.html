@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Personal Agent　/　石根洁 Genjie Shi</title>
+<meta name="theme-color" content="#ffffff"><meta name="description" content="石根洁 Genjie Shi，AI Video Architect。生成式 AI 产品、创作工具、个人智能体与商业工作流，含真实项目分析、可交互原型和研究手记。">
+<link rel="canonical" href="https://hemolin23.github.io/studio/product/cases/agent/">
+<meta property="og:title" content="Personal Agent　/　石根洁 Genjie Shi"><meta property="og:description" content="石根洁 Genjie Shi，AI Video Architect。生成式 AI 产品、创作工具、个人智能体与商业工作流，含真实项目分析、可交互原型和研究手记。"><meta property="og:type" content="website"><meta property="og:url" content="https://hemolin23.github.io/studio/product/cases/agent/"><meta property="og:image" content="https://hemolin23.github.io/studio/media/sunrise.jpg">
+<link rel="icon" href="../../sign.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../design.css?v=26d4"><script src="../../app.js?v=26d4" defer></script>
+</head><body id="top" class="page-agent">
+<a class="skip" href="#content">跳到正文</a>
+<header><div class="wrap mast"><a class="logo" href="../../index.html" aria-label="石根洁，产品主页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 7h8L9 29H1z" fill="#123d5d"/><path d="M22 3h8l-7 22h-8z" fill="#4081a7"/></svg>石根洁<small>GENJIE SHI</small></a>
+<nav id="navigation" aria-label="网站导航"><a href="../../cases/index.html" aria-current="page">产品案例</a><a href="../../lab/index.html">智能体与实验</a><a href="../../research/index.html">产品研究</a><a href="../../index.html#about">关于我</a><a href="../../index.html" class="mobile-home">产品首页</a><a href="../../../index.html" class="jump-director">导演作品 ↗</a></nav>
+<a class="download" href="../../portfolio.pdf" download="石根洁_AI产品经理_产品作品集.pdf" aria-label="下载产品作品集 PDF">作品集 PDF <span>↓</span></a>
+<button id="menu" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button></div></header>
+<main id="content"><div class="wrap crumbs"><a href="../../index.html">产品首页</a><span>/</span><a href="../../cases/index.html">全部案例</a><span>/</span><b>Personal Agent</b></div><div class="article wrap">
+<div class="case-overview"><div><p class="label">02　/　PERSONAL AGENT</p><h1>有些话写进了日记，<br>就让它留在日记里。</h1><p class="lead">我的个人智能体要读懂一件容易做错的事。我反复想一个问题，和我决定明天做一件事，需要两种完全不同的回应。</p></div>
+<aside><b>独立开发　/　第一位用户是我</b><span>个人长期使用 · 持续迭代</span><p>信息整理、问题发现、任务候选和人工修正已用于个人流程。多智能体协作的实际收益仍在验证。</p></aside></div>
+<div class="quick"><a href="#try-agent">体验原型</a><a href="#architecture">系统设计</a><a href="#changes">迭代记录</a><a href="#evaluation">评测方法</a></div>
+<section id="try-agent" class="spread">
+<div><p class="label">01　/　失败案例</p><h2>推荐更多，<br>我反而要检查更多。</h2>
+<p>我每天从日记、对话、收藏里整理接下来要研究的问题。最初的困扰是，每条推荐看起来都有道理，我却要重新检查它跟现在的工作有什么关系。</p>
+<p>我把“现在该做吗”放到生成建议之前。一次想法先作为观察，重复出现且有材料的问题进入研究候选。只有明确的计划才进入待确认任务，派发另算。</p>
+<p class="footnote">试着依次切换日记、收藏和计划。相近的主题，会得到三种不同的处理。</p></div>
+<div class="widget"><section class="agent-demo" data-unit="agent" aria-label="个人智能体信息分类演示">
+<div class="widget-heading"><strong>Personal Agent</strong><span>脱敏情境演示</span></div>
+<div class="switch" role="group" aria-label="信息类型"><button aria-pressed="true">日记片段</button><button aria-pressed="false">收藏资料</button><button aria-pressed="false">明确计划</button></div>
+<div class="agent-thread" aria-live="polite">
+<div><span>01</span><div><b>收到的信息</b><p data-input></p></div></div>
+<div><span>02</span><div><b data-class></b><p data-reason></p></div></div>
+<div><span>03</span><div><b data-action></b><p data-why></p></div></div>
+</div>
+<div class="feedback"><button class="btn" data-ok>保留为问题</button><button data-no>不用跟进</button><button data-reset>重置</button></div>
+<div class="sim" data-receipt role="status">你的选择只改变这一页，刷新后重置。</div>
+</section>
+</div></section>
+<section class="wide-unit" id="architecture"><p class="label">02　/　信息怎样变成行动</p><div class="section-head"><h2>每一步都能知道，<br>判断从哪里来。</h2><p>原始资料保留在本地。先把证据、问题与行动分开，再给不同角色分配完成当前任务必要的上下文。点击图中任一环节，查看输入、输出和边界。</p></div>
+<div class="architecture" data-unit="architecture">
+<div class="flow" role="group" aria-label="个人智能体的处理环节">
+<div class="tier"><button>日记 · 对话 · 资料 · 项目</button></div>
+<div class="tier"><button>结构化与去重</button><button>长期记忆与画像</button></div>
+<div class="tier"><button>目标与需求识别</button></div>
+<div class="tier"><button>信息研究</button><button>任务管理</button><button>个人分析</button></div>
+<div class="tier"><button>智能工作台</button><button class="trial-node">跨角色协作</button></div>
+<div class="tier"><button>反馈与修正　↺　返回记忆</button></div>
+<div class="legend"><span>个人流程已使用</span><span>协作效果验证中</span></div></div>
+<div class="flow-details" aria-live="polite"></div></div>
+</section>
+<section class="wide-unit" id="changes"><p class="label">03　/　迭代记录</p><div class="section-head"><h2>我给自己的三个纠错入口。</h2><p>下列场景根据实际规则和测试用例改写。它们解释我为什么加上这些限制，不包含个人日记、对话或工作记录原文。</p></div>
+<div class="change-log">
+<div><small>01　/　识别</small><h3>疑问进了待办</h3><p>“要不要做一个对照？”有动作词，却没有明确承诺。单看动词会让待办越积越多。</p><p><b>改动</b>　只截取有行动意图的片段。抽象愿望、情绪和纯疑问不自动变成任务。</p></div>
+<div><small>02　/　记忆</small><h3>我改过，刷新后又回来了</h3><p>自动扫描到同一条材料，可能再次提出已经略过的建议，或者覆盖我改过的题目。</p><p><b>改动</b>　保留人工决定与来源标识。刷新时先检查历史，合并重复证据，让用户标记优先。</p></div>
+<div><small>03　/　派发</small><h3>想先收下，暂时不想执行</h3><p>候选值得保存，并不意味着要立刻安排研究。多个角色还可能重复领取同一件事。</p><p><b>改动</b>　保存、认领和派发分别确认。重复点击只保留一次操作，给用户留下暂停和接管入口。</p></div>
+</div></section>
+<section class="wide-unit" id="evaluation"><p class="label">04　/　怎样判断有没有帮上忙</p>
+<div class="section-head"><h2>规则能通过测试，<br>使用价值还要另外量。</h2><p>我先检查系统有没有遵守人的决定，再看它究竟省了多少次复核。下列 35 项是本地程序测试，不能用来推断用户满意度。</p></div>
+<div class="test-proof">
+<div><strong>35 <span>/ 35</span></strong><b>本地用例通过</b><p>2026.12.28　/　五组回归测试</p></div>
+<div class="bars"><div><span>行动提取与状态</span><i aria-hidden="true"><i style="width:100.000%"></i></i><b>10</b></div><div><span>任务与角色匹配</span><i aria-hidden="true"><i style="width:80.000%"></i></i><b>8</b></div><div><span>任务池管理</span><i aria-hidden="true"><i style="width:70.000%"></i></i><b>7</b></div><div><span>研究问题发现</span><i aria-hidden="true"><i style="width:60.000%"></i></i><b>6</b></div><div><span>关注事项管理</span><i aria-hidden="true"><i style="width:40.000%"></i></i><b>4</b></div></div></div>
+<div class="measures">
+<h3>下一轮使用记录</h3>
+<div><b>信息命中率</b><p>我标为“与当下目标有关”的条数，除以本轮已复核的推荐数。另记没来得及看的数量。</p></div>
+<div><b>错误任务识别率</b><p>被我纠正为思考、情绪或资料的候选数，除以已复核的自动任务候选数。</p></div>
+<div><b>有效建议采纳率</b><p>七天内确认使用并留下结果的建议数，除以已满七天观察期的建议数。</p></div>
+<div><b>人工干预次数</b><p>每完成一次研究，需要我补充、删减、纠正或重新分派几次，同时记录总复核时间。</p></div>
+</div>
+<div class="links"><a href="../../lab/index.html#mirror" class="text">试着修正一条画像 ↗</a><a href="../../research/index.html#memory">阅读产品手记 ↗</a><a href="../../../archive.html#mind">Obsidian 七层画像 ↗</a></div></section>
+</div>
+<div class="case-next wrap"><a href="../../cases/index.html">← 所有案例</a><a class="text" href="../../cases/framecheck/index.html">下一篇　FrameCheck →</a></div></main>
+<footer><div class="wrap"><a href="../../index.html">石根洁　/　Genjie Shi</a><a href="../../cases/index.html">产品案例</a><a href="../../lab/index.html">产品实验室</a><a href="../../research/index.html">研究手记</a><a href="../../../index.html">AI Director Studio ↗</a><a href="#top">回到顶部 ↑</a></div></footer>
+</body></html>
